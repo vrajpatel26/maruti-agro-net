@@ -16,6 +16,7 @@ import {
   Building2,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import ManufacturingGallery from "@/components/about/ManufacturingGallery";
 
 function Reveal({
   children,
@@ -52,11 +53,10 @@ function Reveal({
     <div
       ref={ref}
       style={{ transitionDelay: visible ? `${delay}ms` : "0ms" }}
-      className={`transition-all duration-1000 ${
-        visible
-          ? "translate-y-0 opacity-100"
-          : "translate-y-10 opacity-0"
-      } ${className}`}
+      className={`transition-all duration-1000 ${visible
+        ? "translate-y-0 opacity-100"
+        : "translate-y-10 opacity-0"
+        } ${className}`}
     >
       {children}
     </div>
@@ -68,37 +68,19 @@ const values = [
     icon: ShieldCheck,
     title: "Quality Commitment",
     description:
-      "We aim to maintain consistent product quality through responsible manufacturing practices and attention to customer requirements.",
+      "We place importance on product quality and customer requirements.",
   },
   {
     icon: Handshake,
     title: "Trust & Relationships",
     description:
-      "We value lasting relationships built on transparency, reliability and mutual respect with our customers and business partners.",
-  },
-  {
-    icon: Lightbulb,
-    title: "Continuous Improvement",
-    description:
-      "We believe in improving our capabilities, strengthening our processes and adapting to the changing needs of the industry.",
+      "We value lasting relationships with our customers and business partners.",
   },
   {
     icon: HeartHandshake,
     title: "Customer Focus",
     description:
-      "We strive to understand different customer requirements and provide suitable shade net solutions.",
-  },
-  {
-    icon: Users,
-    title: "Teamwork",
-    description:
-      "We recognize the contribution of our people and believe that collaboration is essential for sustainable growth.",
-  },
-  {
-    icon: Leaf,
-    title: "Responsible Growth",
-    description:
-      "We aim to grow our business through thoughtful decisions, dependable practices and long-term relationships.",
+      "We strive to understand customer needs and provide suitable shade net solutions.",
   },
 ];
 
@@ -106,16 +88,15 @@ const leaders = [
   {
     name: "Vasant Patel",
     role: "Founder",
-    image: "/images/leadership/vasant-patel-founder.webp",
-    
+    image: "/images/leadership/vasant-patel-founder-1.jpeg",
+
     description:
       "Leading the company's journey with a focus on business development and long-term growth.",
   },
   {
     name: "Saurabh Patel",
     role: "Co-Founder",
-    // image: "/images/leadership/saurabh-patel-co-founder.webp",
-    image: "/images/leadership/saurabh.jpeg",
+    image: "/images/leadership/saurabh-patel-co-founder-2.jpeg",
 
     description:
       "Contributing to the company's growth and its continued development.",
@@ -179,25 +160,16 @@ export default function AboutUsPage() {
                 Purpose and Progress
               </span>
             </h2>
-
             <p className="mt-7 text-base leading-8 text-gray-600">
-              Maruti Agro Net Industries was established in 2022
-              with a focus on shade net manufacturing. Since its
-              beginning, the company has worked towards developing
-              its manufacturing capabilities and building strong
-              business relationships.
+              Established in 2022, Maruti Agro Net Industries focuses
+              on Tape x Tape shade net manufacturing and serving
+              different customer requirements.
             </p>
 
             <p className="mt-5 text-base leading-8 text-gray-600">
-              Our journey reflects a commitment to understanding
-              the needs of the market, serving customers and
-              strengthening our presence in the shade net industry.
-            </p>
-
-            <p className="mt-5 text-base leading-8 text-gray-600">
-              We believe that sustainable business growth comes
-              from dependable products, dedicated people and
-              long-term relationships.
+              Through our manufacturing operations and business
+              relationships, we continue to develop our presence
+              in the shade net industry.
             </p>
           </Reveal>
 
@@ -222,61 +194,122 @@ export default function AboutUsPage() {
         </div>
       </section>
 
-      {/* OUR BUSINESS */}
-      <section className="bg-[#f5f8f5] py-20 sm:py-24 lg:py-28">
+
+      {/* MANUFACTURING */}
+      <section
+        id="manufacturing"
+        className="scroll-mt-24 bg-[#f5f8f5] py-20 sm:py-24 lg:py-28"
+      >
         <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-6 sm:px-10 lg:grid-cols-2 lg:gap-20 lg:px-16">
-
-          <Reveal className="order-2 lg:order-1">
-            <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-green-100 text-green-700">
-              <Building2 className="h-7 w-7" />
-            </div>
-
-            <span className="mt-7 block text-sm font-bold uppercase tracking-[0.18em] text-green-700">
-              Our Business
+          <Reveal>
+            <span className="text-sm font-bold uppercase tracking-[0.18em] text-green-700">
+              Our Manufacturing
             </span>
 
-            <h2 className="mt-4 text-3xl font-bold leading-tight text-gray-900 sm:text-4xl">
-              Focused on Shade Net
+            <h2 className="mt-5 text-3xl font-bold leading-tight text-gray-900 sm:text-4xl lg:text-5xl">
+              Dedicated to
               <span className="block text-green-700">
-                Manufacturing
+                Shade Net Production
               </span>
             </h2>
 
             <p className="mt-6 text-base leading-8 text-gray-600">
               Maruti Agro Net Industries specializes in Tape x Tape
-              shade net manufacturing. Our business is centered
-              around producing shade net solutions for customers
-              with different requirements.
+              shade net manufacturing. Our production operations
+              are supported by machinery used across different
+              stages of manufacturing.
             </p>
 
-            <p className="mt-5 text-base leading-8 text-gray-600">
-              We focus on developing our manufacturing operations,
-              understanding market needs and building dependable
-              business relationships with traders and customers.
-            </p>
+            <h3 className="mt-8 text-lg font-bold text-gray-900">
+              Our Manufacturing Machinery
+            </h3>
 
-            <Link
-              href="/manufacturing"
-              className="group mt-8 inline-flex items-center gap-3 font-bold text-green-700 transition-colors hover:text-green-900"
-            >
-              Explore Our Manufacturing
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              {[
+                "Blown Film Machine",
+                "Shade Net Warping Machine",
+                "Roll and Thappi Folding Machine",
+                "Bell Press Machine",
+              ].map((machine) => (
+                <div key={machine} className="flex items-start gap-3">
+                  <Building2 className="mt-1 h-5 w-5 shrink-0 text-green-700" />
+                  <span className="text-sm font-medium leading-6 text-gray-700">
+                    {machine}
+                  </span>
+                </div>
+              ))}
+            </div>
           </Reveal>
 
-          <Reveal delay={150} className="order-1 lg:order-2">
+          <Reveal delay={150}>
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+             <ManufacturingGallery />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+
+
+      {/* QUALITY ASSURANCE */}
+      <section
+        id="quality"
+        className="scroll-mt-24 py-20 sm:py-24 lg:py-28"
+      >
+        <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-6 sm:px-10 lg:grid-cols-2 lg:gap-20 lg:px-16">
+          <Reveal className="order-2 lg:order-1">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gray-100">
               <Image
-                src="/images/machinery/machine-2.png"
-                alt="Shade net production"
+                src="/images/machinery/machine-1.webp"
+                alt="Shade net manufacturing at Maruti Agro Net Industries"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover transition-transform duration-700 hover:scale-105"
               />
             </div>
           </Reveal>
+
+          <Reveal delay={150} className="order-1 lg:order-2">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-green-100 text-green-700">
+              <ShieldCheck className="h-7 w-7" />
+            </div>
+
+            <span className="mt-7 block text-sm font-bold uppercase tracking-[0.18em] text-green-700">
+              Quality Assurance
+            </span>
+
+            <h2 className="mt-4 text-3xl font-bold leading-tight text-gray-900 sm:text-4xl">
+              Focused on
+              <span className="block text-green-700">
+                Product Quality
+              </span>
+            </h2>
+
+            <p className="mt-6 text-base leading-8 text-gray-600">
+              We understand the importance of product quality and
+              customer requirements in shade net manufacturing.
+              Our focus is on offering shade net options that meet
+              the specifications discussed with our customers.
+            </p>
+
+            <p className="mt-5 text-base leading-8 text-gray-600">
+              Our shade nets are available in 35%, 50%, 75% and
+              90% shade densities, with Green, Beige, Black, White
+              and custom colour options.
+            </p>
+
+            <Link
+              href="/contact-us"
+              className="group mt-8 inline-flex items-center gap-3 font-bold text-green-700 transition-colors hover:text-green-900"
+            >
+              Discuss Your Requirements
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </Reveal>
         </div>
       </section>
+
+
 
       {/* VISION AND MISSION */}
       <section className="py-20 sm:py-24 lg:py-28">
@@ -370,7 +403,7 @@ export default function AboutUsPage() {
             </p>
           </Reveal>
 
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
             {values.map((value, index) => {
               const Icon = value.icon;
 

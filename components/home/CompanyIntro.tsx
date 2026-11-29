@@ -15,22 +15,30 @@ import { useEffect, useRef, useState } from "react";
 
 const companyStats = [
   {
-    value: "2022",
+    target: 2022,
+    prefix: "",
+    suffix: "",
     label: "Established",
     icon: CalendarDays,
   },
   {
-    value: "₹25 Cr+",
+    target: 25,
+    prefix: "₹",
+    suffix: " Cr+",
     label: "Total Sales",
     icon: TrendingUp,
   },
   {
-    value: "40+",
+    target: 40,
+    prefix: "",
+    suffix: "+",
     label: "Team Members",
     icon: Users,
   },
   {
-    value: "50+",
+    target: 50,
+    prefix: "",
+    suffix: "+",
     label: "Traders Network",
     icon: Store,
   },
@@ -48,6 +56,57 @@ const colours = [
   { name: "Beige", color: "#d7c29a" },
   { name: "White", color: "#f5f5f5" },
 ];
+
+function AnimatedCounter({
+  target,
+  prefix = "",
+  suffix = "",
+  start,
+}: {
+  target: number;
+  prefix?: string;
+  suffix?: string;
+  start: boolean;
+}) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!start) {
+      setCount(0);
+      return;
+    }
+
+    const duration = 2000;
+    const startTime = performance.now();
+    let animationFrame: number;
+
+    const animate = (currentTime: number) => {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+
+      const easedProgress = 1 - Math.pow(1 - progress, 4);
+      setCount(Math.floor(target * easedProgress));
+
+      if (progress < 1) {
+        animationFrame = requestAnimationFrame(animate);
+      } else {
+        setCount(target);
+      }
+    };
+
+    animationFrame = requestAnimationFrame(animate);
+
+    return () => cancelAnimationFrame(animationFrame);
+  }, [target, start]);
+
+  return (
+    <>
+      {prefix}
+      {count.toLocaleString("en-IN")}
+      {suffix}
+    </>
+  );
+}
 
 export default function CompanyIntro() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -85,8 +144,8 @@ export default function CompanyIntro() {
           {/* Factory Image */}
           <div
             className={`relative isolate transition-all duration-1000 ${isVisible
-                ? "translate-x-0 opacity-100"
-                : "-translate-x-10 opacity-0"
+              ? "translate-x-0 opacity-100"
+              : "-translate-x-10 opacity-0"
               }`}
           >
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gray-100 shadow-xl">
@@ -115,8 +174,8 @@ export default function CompanyIntro() {
           {/* Company Content */}
           <div
             className={`transition-all delay-200 duration-1000 ${isVisible
-                ? "translate-y-0 opacity-100"
-                : "translate-y-10 opacity-0"
+              ? "translate-y-0 opacity-100"
+              : "translate-y-10 opacity-0"
               }`}
           >
             <span className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-green-700">
@@ -188,8 +247,8 @@ export default function CompanyIntro() {
         {/* Company Statistics */}
         <div
           className={`mt-24 grid grid-cols-2 gap-4 transition-all delay-300 duration-1000 sm:grid-cols-4 sm:gap-6 ${isVisible
-              ? "translate-y-0 opacity-100"
-              : "translate-y-10 opacity-0"
+            ? "translate-y-0 opacity-100"
+            : "translate-y-10 opacity-0"
             }`}
         >
           {companyStats.map((stat) => {
@@ -205,7 +264,12 @@ export default function CompanyIntro() {
                 </div>
 
                 <h3 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
-                  {stat.value}
+                  <AnimatedCounter
+                    target={stat.target}
+                    prefix={stat.prefix}
+                    suffix={stat.suffix}
+                    start={isVisible}
+                  />
                 </h3>
 
                 <p className="mt-2 text-sm font-medium text-gray-500">

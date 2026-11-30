@@ -1,7 +1,7 @@
+
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   experimental: {
     agentFeedback: true,
   },
@@ -14,6 +14,21 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+
+  async rewrites() {
+    if (process.env.SITE_MODE === "coming-soon") {
+      return {
+        beforeFiles: [
+          {
+            source: "/",
+            destination: "/coming-soon",
+          },
+        ],
+      };
+    }
+
+    return [];
   },
 };
 

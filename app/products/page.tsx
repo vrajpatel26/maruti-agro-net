@@ -47,7 +47,7 @@ export default function ProductsPage() {
             <section className="relative isolate overflow-hidden bg-[#173D25]">
                 <div className="absolute inset-0 -z-20">
                     <Image
-                        src="/images/products/agriculture-nets.jpg"
+                        src="/images/products/agriculture-nets.png"
                         alt="Agricultural shade net installation"
                         fill
                         priority

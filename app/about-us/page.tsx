@@ -111,7 +111,7 @@ export default function AboutUsPage() {
       <section className="relative flex min-h-[480px] items-center bg-[#10251b] sm:min-h-[560px] lg:min-h-[620px]">
 
         <Image
-          src="/images/machinery/machine-2.png"
+          src="/images/machinery/machine-2.jpeg"
           alt="Maruti Agro Net Industries"
           fill
           priority
@@ -176,7 +176,7 @@ export default function AboutUsPage() {
           <Reveal delay={150} className="relative">
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
               <Image
-                src="/images/machinery/machine-2.png"
+                src="/images/machinery/machine-2.jpeg"
                 alt="Maruti Agro Net Industries manufacturing facility"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -260,7 +260,7 @@ export default function AboutUsPage() {
           <Reveal className="order-2 lg:order-1">
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gray-100">
               <Image
-                src="/images/machinery/machine-1.webp"
+                src="/images/machinery/machine-1.jpeg"
                 alt="Shade net manufacturing at Maruti Agro Net Industries"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"

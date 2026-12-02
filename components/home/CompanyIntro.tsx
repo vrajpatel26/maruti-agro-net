@@ -150,7 +150,7 @@ export default function CompanyIntro() {
           >
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gray-100 shadow-xl">
               <Image
-                src="/images/machinery/machine-2.png"
+                src="/images/machinery/machine-2.jpeg"
                 alt="Shade net manufacturing machinery at Maruti Agro Net Industries"
                 fill
                 priority={false}

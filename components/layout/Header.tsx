@@ -52,12 +52,6 @@ const productLinks = [
   },
 ];
 
-const applicationLinks = [
-  { label: "All Applications", href: "/applications" },
-  { label: "Agriculture & Farming", href: "/applications/agriculture" },
-  { label: "Greenhouses & Nurseries", href: "/applications/greenhouses" },
-  { label: "Construction", href: "/applications/construction" },
-];
 
 export default function Header() {
   const pathname = usePathname();
@@ -66,7 +60,6 @@ export default function Header() {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
-  const [mobileApplicationsOpen, setMobileApplicationsOpen] = useState(false);
 
   const [headerVisible, setHeaderVisible] = useState(true);
   const previousScrollY = useRef(0);
@@ -106,7 +99,7 @@ export default function Header() {
     setActiveDropdown(null);
     setMobileAboutOpen(false);
     setMobileProductsOpen(false);
-    setMobileApplicationsOpen(false);
+
   }, [pathname]);
 
   useEffect(() => {
@@ -195,8 +188,8 @@ export default function Header() {
         aria-expanded={activeDropdown === "Products"}
         aria-haspopup="true"
         className={`flex items-center gap-1.5 py-3 text-[15px] font-semibold transition-colors ${activeDropdown === "Products" || isActive("/products")
-            ? "text-[#398A42]"
-            : "text-[#303A32] hover:text-[#398A42]"
+          ? "text-[#398A42]"
+          : "text-[#303A32] hover:text-[#398A42]"
           }`}
       >
         Products
@@ -382,11 +375,15 @@ export default function Header() {
 
             {desktopProductsDropdown()}
 
-            {desktopDropdown(
-              "Applications",
-              applicationLinks,
-              isActive("/applications")
-            )}
+            <Link
+              href="/applications"
+              className={`text-[15px] font-semibold transition-colors ${isActive("/applications")
+                ? "text-[#398A42]"
+                : "text-[#303A32] hover:text-[#398A42]"
+                }`}
+            >
+              Applications
+            </Link>
 
             <Link
               href="/contact-us"
@@ -451,13 +448,15 @@ export default function Header() {
                 isActive("/products")
               )}
 
-              {mobileDropdown(
-                "Applications",
-                applicationLinks,
-                mobileApplicationsOpen,
-                setMobileApplicationsOpen,
-                isActive("/applications")
-              )}
+              <Link
+                href="/applications"
+                className={`border-b border-[#EEF1EC] py-4 text-sm font-semibold ${isActive("/applications")
+                    ? "text-[#398A42]"
+                    : "text-[#303A32]"
+                  }`}
+              >
+                Applications
+              </Link>
 
               <Link
                 href="/contact-us"

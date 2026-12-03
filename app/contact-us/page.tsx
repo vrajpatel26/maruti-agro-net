@@ -17,26 +17,26 @@ const contactDetails = [
   {
     icon: Phone,
     title: "Call Us",
-    value: "+91 00000 00000",
-    description: "Demo phone number – replace before launch",
+    value: "+91 9898146133",
+    description: "+91 9104146133",
   },
   {
     icon: Mail,
     title: "Email Us",
-    value: "hello@example.com",
-    description: "Demo email – replace before launch",
+    value: "maruti2022@gmail.com",
+
   },
   {
     icon: MapPin,
     title: "Visit Our Factory",
-    value: "Gandhinagar, Gujarat, India",
-    description: "Demo location – replace with actual address",
+    value: "11–12, Rathi Estate, Kadi–Kalyanpura Road, Nani Kadi, Ta. Kadi – 382715, Gujarat, India.",
+
   },
   {
     icon: Clock3,
     title: "Business Hours",
-    value: "Monday – Saturday",
-    description: "9:00 AM – 6:00 PM (demo timings)",
+    value: "Monday-Sunday",
+    description: "9:00 AM – 8:00 PM ",
   },
 ];
 
@@ -110,7 +110,7 @@ export default function ContactUsPage() {
           </p>
         </ScrollReveal>
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {/* <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {contactDetails.map((item, index) => {
             const Icon = item.icon;
 
@@ -129,19 +129,102 @@ export default function ContactUsPage() {
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 break-words text-base font-semibold text-[#398A42]">
-                    {item.value}
-                  </p>
+                  {item.title === "Visit Our Factory" ? (
+                    <a
+                      href="https://www.google.com/maps/place/Maruti+Agro+net+Industries/@23.2821975,72.3175553,141m/data=!3m1!1e3!4m6!3m5!1s0x395c19fecbe28fcf:0x5dbd51e21dd25ba8!8m2!3d23.2821661!4d72.3181074!16s%2Fg%2F11_0hbmq25?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 block break-words text-base font-semibold text-[#398A42] transition-colors hover:text-[#205D2D] hover:underline"
+                    >
+                      {item.value}
+                    </a>
+                  ) : (
+                    <p className="mt-3 break-words text-base font-semibold text-[#398A42]">
+                      {item.value}
+                    </p>
+                  )}
 
-                  <p className="mt-2 text-xs leading-6 text-gray-500">
+                  <p className="mt-3 break-words text-base font-semibold text-[#398A42]">
                     {item.description}
                   </p>
+
                 </div>
               </ScrollReveal>
             );
           })}
-        </div>
+        </div> */}
 
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {contactDetails.map((item, index) => {
+            const Icon = item.icon;
+            const isFactory = item.title === "Visit Our Factory";
+
+            const cardContent = (
+              <>
+                {/* Top-right arrow - only for factory location */}
+                {isFactory && (
+                  <span className="absolute right-6 top-6 flex h-9 w-9 items-center justify-center rounded-full bg-[#EDF5EB] text-[#398A42] transition-all duration-300 group-hover:bg-[#286C35] group-hover:text-white sm:right-7 sm:top-7">
+                    <ArrowUpRight
+                      size={19}
+                      className="transition-transform duration-300"
+                    />
+                  </span>
+                )}
+
+                {/* Icon */}
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EDF5EB] text-[#398A42] transition-colors duration-300 group-hover:bg-[#286C35] group-hover:text-white">
+                  <Icon size={23} />
+                </div>
+
+                {/* Title */}
+                <h3 className="mt-6 text-lg font-bold text-[#263A2A]">
+                  {item.title}
+                </h3>
+
+                {/* Value */}
+                <p
+                  className={`mt-3 break-words text-base font-semibold ${isFactory
+                      ? "text-[#398A42] transition-colors group-hover:text-[#205D2D]"
+                      : "text-[#398A42]"
+                    }`}
+                >
+                  {item.value}
+                </p>
+
+                {/* Description */}
+                {item.description && (
+                  <p className="mt-3 break-words text-base font-semibold text-[#398A42]">
+                    {item.description}
+                  </p>
+                )}
+              </>
+            );
+
+            return (
+              <ScrollReveal
+                key={item.title}
+                delay={index * 100}
+                className="h-full"
+              >
+                {isFactory ? (
+                  <a
+                    href="https://www.google.com/maps/place/Maruti+Agro+net+Industries/@23.2821975,72.3175553,141m/data=!3m1!1e3!4m6!3m5!1s0x395c19fecbe28fcf:0x5dbd51e21dd25ba8!8m2!3d23.2821661!4d72.3181074!16s%2Fg%2F11_0hbmq25?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Open Maruti Agro Net Industries factory location in Google Maps"
+                    className="group relative block h-full rounded-2xl border border-[#E7EDE6] bg-white p-6 transition-all duration-300 hover:-translate-y-2 hover:border-[#C8DDC8] hover:shadow-xl sm:p-7"
+                  >
+                    {cardContent}
+                  </a>
+                ) : (
+                  <div className="group h-full rounded-2xl border border-[#E7EDE6] bg-white p-6 transition-all duration-300 hover:-translate-y-2 hover:border-[#C8DDC8] hover:shadow-xl sm:p-7">
+                    {cardContent}
+                  </div>
+                )}
+              </ScrollReveal>
+            );
+          })}
+        </div>
       </section>
 
       {/* CONTACT FORM */}

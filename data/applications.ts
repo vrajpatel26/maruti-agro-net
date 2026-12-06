@@ -145,26 +145,4 @@ export const applications: Application[] = [
       "Available in different colours",
     ],
   },
-  {
-    slug: "terrace-balcony-gardens",
-    title: "Terrace & Balcony Gardens",
-    shortDescription:
-      "Shade-net coverings for rooftop gardens, balconies and home gardening spaces.",
-    description:
-      "Shade nets can be installed over terraces and balconies to create shaded spaces for potted plants and home gardens. They are suitable for residential outdoor areas with different installation requirements.",
-    image: placeholderImage,
-    gallery: [placeholderImage, placeholderImage, placeholderImage, placeholderImage],
-    uses: [
-      "Rooftop gardens",
-      "Residential balconies",
-      "Home gardening areas",
-      "Terrace plant spaces",
-    ],
-    benefits: [
-      "Creates shaded outdoor spaces",
-      "Suitable for potted plants",
-      "Can be installed on different structures",
-      "Available in multiple colours",
-    ],
-  },
 ];

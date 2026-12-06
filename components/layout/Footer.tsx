@@ -265,16 +265,7 @@ export default function Footer() {
                         All rights reserved.
                     </p>
 
-                    <Link
-                        href="/"
-                        className="group inline-flex items-center gap-2 text-xs font-medium text-white/65 transition-colors hover:text-[#A7D9A9] sm:text-sm"
-                    >
-                        Manufactured with commitment to quality
-                        <ArrowUpRight
-                            size={14}
-                            className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                        />
-                    </Link>
+                
                 </div>
             </div>
         </footer>

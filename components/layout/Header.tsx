@@ -55,6 +55,7 @@ const productLinks = [
 
 export default function Header() {
   const pathname = usePathname();
+  const [currentHash, setCurrentHash] = useState("");
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -95,6 +96,20 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
+    const updateHash = () => {
+      setCurrentHash(window.location.hash);
+    };
+
+    updateHash();
+
+    window.addEventListener("hashchange", updateHash);
+
+    return () => {
+      window.removeEventListener("hashchange", updateHash);
+    };
+  }, [pathname]);
+
+  useEffect(() => {
     setMobileOpen(false);
     setActiveDropdown(null);
     setMobileAboutOpen(false);
@@ -111,13 +126,23 @@ export default function Header() {
   }, [mobileOpen]);
 
   const isActive = (href: string) => {
-    const path = href.split("#")[0];
-    return path === "/" ? pathname === "/" : pathname.startsWith(path);
+    const [path, hash] = href.split("#");
+
+    const pathMatches =
+      path === "/"
+        ? pathname === "/"
+        : pathname === path || pathname.startsWith(`${path}/`);
+
+    if (!pathMatches) return false;
+
+    if (hash) {
+      return currentHash === `#${hash}`;
+    }
+
+    return !currentHash && pathname === path;
   };
 
-  const isAboutActive = ["/about-us", "/manufacturing", "/quality"].some(
-    (path) => pathname.startsWith(path)
-  );
+  const isAboutActive = pathname === "/about-us";
 
   const desktopDropdown = (
     title: string,
@@ -156,6 +181,10 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
+                onClick={() => {
+                  setCurrentHash(link.href.includes("#") ? `#${link.href.split("#")[1]}` : "");
+                  setActiveDropdown(null);
+                }}
                 className={`block rounded-lg px-4 py-3 text-sm font-medium transition-colors ${isActive(link.href)
                   ? "bg-[#F1F7EF] text-[#398A42]"
                   : "text-[#38443A] hover:bg-[#F1F7EF] hover:text-[#398A42]"
@@ -310,6 +339,9 @@ export default function Header() {
                 ? "bg-[#F1F7EF] font-semibold text-[#398A42]"
                 : "text-[#647067] hover:bg-[#F1F7EF] hover:text-[#398A42]"
                 }`}
+              onClick={() => {
+                setCurrentHash(link.href.includes("#") ? `#${link.href.split("#")[1]}` : "");
+              }}
             >
               {link.label}
             </Link>
@@ -451,8 +483,8 @@ export default function Header() {
               <Link
                 href="/applications"
                 className={`border-b border-[#EEF1EC] py-4 text-sm font-semibold ${isActive("/applications")
-                    ? "text-[#398A42]"
-                    : "text-[#303A32]"
+                  ? "text-[#398A42]"
+                  : "text-[#303A32]"
                   }`}
               >
                 Applications

@@ -62,14 +62,14 @@ export default function ProductsPage() {
                     <div className="max-w-3xl">
 
                         <ScrollReveal>
-                            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[2px] text-white">
-                                <span className="h-2 w-2 rounded-full bg-[#8CD49A]" />
-                                Our Product Range
-                            </div>
+                            <span className="inline-flex items-center gap-3 text-sm font-bold uppercase tracking-[0.2em] text-[#A7D9A9]">
+                                <span className="h-[2px] w-8 bg-[#A7D9A9]" />
+                                Our Range Of Products
+                            </span>
                         </ScrollReveal>
 
                         <ScrollReveal delay={100}>
-                            <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-7xl">
+                            <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl lg:text-6xl">
                                 Netting Solutions
                                 <span className="mt-2 block text-[#A7D9A9]">
                                     For Every Need.

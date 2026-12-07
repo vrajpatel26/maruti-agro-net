@@ -157,3 +157,19 @@ body {
 #quality {
   scroll-margin-top: 110px;
 }
+
+
+
+@keyframes whatsappFloat {
+  0%, 85%, 100% {
+    transform: translateY(0);
+  }
+
+  90% {
+    transform: translateY(-5px);
+  }
+
+  95% {
+    transform: translateY(0);
+  }
+}

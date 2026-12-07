@@ -22,7 +22,7 @@ export default function ManufacturingGallery() {
 
     const interval = setInterval(() => {
       setActiveIndex((current) => (current + 1) % machineImages.length);
-    }, 2000);
+    }, 1500);
 
     return () => clearInterval(interval);
   }, [isPaused]);

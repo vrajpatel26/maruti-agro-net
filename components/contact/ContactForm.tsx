@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef ,useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2, ChevronDown } from "lucide-react";
 import {
   GetCountries,
@@ -33,6 +33,8 @@ type LocationOption = {
   id: number;
   name: string;
   iso2?: string;
+  phonecode?: string;
+
 };
 
 type LocationDropdownProps = {
@@ -215,15 +217,49 @@ export default function ContactForm() {
 
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
+  const [phoneCountry, setPhoneCountry] = useState<LocationOption | null>(null);
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [phoneCountrySearch, setPhoneCountrySearch] = useState("");
+  const [phoneCountryDropdownOpen, setPhoneCountryDropdownOpen] = useState(false);
+
+  const phoneCountryDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+  function handleClickOutside(event: PointerEvent) {
+    if (
+      phoneCountryDropdownRef.current &&
+      !phoneCountryDropdownRef.current.contains(event.target as Node)
+    ) {
+      setPhoneCountryDropdownOpen(false);
+      setPhoneCountrySearch("");
+    }
+  }
+
+  document.addEventListener("pointerdown", handleClickOutside);
+
+  return () => {
+    document.removeEventListener("pointerdown", handleClickOutside);
+  };
+}, []);
+
   useEffect(() => {
     GetCountries().then((result) => {
-      setCountries(
-        result.map((country) => ({
-          id: country.id,
-          name: country.name,
-          iso2: country.iso2,
-        }))
+      const countryOptions: LocationOption[] = result.map((country) => ({
+        id: country.id,
+        name: country.name,
+        iso2: country.iso2,
+        phonecode: String(country.phone_code ?? ""),
+      }));
+
+      setCountries(countryOptions);
+
+      const india = countryOptions.find(
+        (country) => country.iso2?.toLowerCase() === "in"
       );
+
+      if (india) {
+        setPhoneCountry(india);
+      }
     });
   }, []);
 
@@ -280,7 +316,12 @@ export default function ContactForm() {
     const formData = new FormData(form);
 
     const fullName = String(formData.get("fullName") ?? "").trim();
-    const phone = String(formData.get("phone") ?? "").trim();
+    const phoneDigits = phoneNumber.replace(/\D/g, "");
+    const callingCode = phoneCountry?.phonecode?.replace(/\D/g, "") ?? "";
+
+    const phone = phoneCountry
+      ? `+${callingCode}${phoneDigits}`
+      : "";
     const email = String(formData.get("email") ?? "").trim();
     const message = String(formData.get("message") ?? "").trim();
 
@@ -292,13 +333,17 @@ export default function ContactForm() {
       },
       {
         field: "phone",
-        invalid: !phone,
+        invalid: !phoneNumber.trim(),
         message: "Please enter your phone number.",
       },
       {
         field: "phone",
-        invalid: !!phone && !/^[0-9+\s()-]{7,20}$/.test(phone),
-        message: "Please enter a valid phone number.",
+        invalid:
+          !phoneCountry ||
+          !callingCode ||
+          phoneDigits.length < 6 ||
+          phoneDigits.length + callingCode.length > 15,
+        message: "Please enter a valid international phone number.",
       },
       {
         field: "email",
@@ -424,6 +469,10 @@ export default function ContactForm() {
       setSubmitted(true);
       form.reset();
 
+      setPhoneNumber("");
+      setPhoneCountryDropdownOpen(false);
+      setPhoneCountrySearch("");
+
       setCountry(null);
       setState(null);
       setCity(null);
@@ -510,25 +559,135 @@ export default function ContactForm() {
               )}
             </div>
 
+
             <div>
               <label htmlFor="phone" className={labelClass}>
                 Phone Number *
               </label>
 
-              <input
-                id="phone"
-                name="phone"
-                type="tel"
-                placeholder="Enter your phone number"
-                className={inputClass}
-                pattern="[0-9+\s()-]{7,20}"
-                title="Enter a valid phone number"
-                autoComplete="tel"
-                onChange={() =>
-                  setFieldErrors((prev) => ({ ...prev, phone: "" }))
-                }
-                required
-              />
+              <div className="relative mt-2 flex min-h-[54px] w-full rounded-xl border border-[#E2E9DF] bg-[#FAFCF9] transition-all focus-within:border-[#398A42] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#398A42]/10">
+
+                {/* Country selector */}
+                <div ref={phoneCountryDropdownRef} className="relative shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPhoneCountryDropdownOpen((previous) => !previous);
+                      setPhoneCountrySearch("");
+                      
+                    }}
+                    className="flex h-full items-center gap-2 rounded-l-xl px-3 text-sm text-[#263A2A] hover:bg-[#EDF5EB] cursor-pointer"
+                    aria-label="Select phone country code"
+                    aria-expanded={phoneCountryDropdownOpen}
+                  >
+                    {phoneCountry?.iso2 && (
+                      <img
+                        src={`https://flagcdn.com/w40/${phoneCountry.iso2.toLowerCase()}.png`}
+                        alt=""
+                        width={24}
+                        height={18}
+                        className="h-[18px] w-6 rounded-sm object-cover"
+                      />
+                    )}
+
+                    <span className="font-semibold">
+                      +{phoneCountry?.phonecode?.replace(/\D/g, "") || "91"}
+                    </span>
+
+                    <ChevronDown
+                      size={16}
+                      className={`transition-transform ${phoneCountryDropdownOpen ? "rotate-180" : ""
+                        }`}
+                    />
+                  </button>
+
+                  {phoneCountryDropdownOpen && (
+                    <div className="absolute left-0 top-full z-50 mt-2 w-72 overflow-hidden rounded-xl border border-[#E2E9DF] bg-white shadow-xl">
+                      <input
+                        type="text"
+                        value={phoneCountrySearch}
+                        onChange={(event) =>
+                          setPhoneCountrySearch(event.target.value)
+                        }
+                        placeholder="Search country..."
+                        autoFocus
+                        className="w-full border-b text-black border-[#E2E9DF] px-3 py-3 text-sm outline-none focus:border-[#398A42]"
+                      />
+
+                      <div className="max-h-60 overflow-y-auto p-1">
+                        {countries
+                          .filter(
+                            (item) =>
+                              item.phonecode &&
+                              (item.name.toLowerCase().includes(
+                                phoneCountrySearch.toLowerCase()
+                              ) ||
+                                item.phonecode.includes(phoneCountrySearch.replace("+", "")))
+                          )
+                          .map((item) => (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={() => {
+                                setPhoneCountry(item);
+                                setPhoneCountryDropdownOpen(false);
+                                setPhoneCountrySearch("");
+                                setFieldErrors((prev) => ({
+                                  ...prev,
+                                  phone: "",
+                                }));
+                              }}
+                              className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-[#263A2A] hover:bg-[#EDF5EB]"
+                            >
+                              {item.iso2 && (
+                                <img
+                                  src={`https://flagcdn.com/w40/${item.iso2.toLowerCase()}.png`}
+                                  alt=""
+                                  width={24}
+                                  height={18}
+                                  className="h-[18px] w-6 rounded-sm object-cover"
+                                />
+                              )}
+
+                              <span className="flex-1">{item.name}</span>
+
+                              <span className="font-medium text-gray-500">
+                                +{item.phonecode?.replace(/\D/g, "") || ""}
+                              </span>
+                            </button>
+                          ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <div className="my-3 w-px bg-[#E2E9DF]" />
+
+                {/* Phone number */}
+                <input
+                  id="phone"
+                  type="tel"
+                  value={phoneNumber}
+                  onChange={(event) => {
+                    setPhoneNumber(event.target.value);
+                    setFieldErrors((prev) => ({ ...prev, phone: "" }));
+                  }}
+                  placeholder="Enter your number"
+                  autoComplete="tel-national"
+                  className="min-w-0 flex-1 rounded-r-xl bg-transparent px-3 py-3.5 text-sm text-[#263A2A] outline-none placeholder:text-gray-400"
+                  required
+                />
+
+                <input
+                  type="hidden"
+                  name="phone"
+                  value={
+                    phoneCountry
+                      ? `+${phoneCountry.phonecode?.replace(/\D/g, "")}${phoneNumber.replace(/\D/g, "")}`
+                      : ""
+                  }
+                />
+              </div>
 
               {fieldErrors.phone && (
                 <p className="mt-1.5 text-xs font-medium text-red-600" role="alert">
@@ -536,6 +695,7 @@ export default function ContactForm() {
                 </p>
               )}
             </div>
+
           </div>
 
           {/* Email */}

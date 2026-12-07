@@ -50,30 +50,7 @@ async function ApplicationDetailContent({ params }: Props) {
 
   return (
     <main className="bg-white">
-      {/* BREADCRUMB */}
-      <div className="border-b border-[#E9EEE7]">
-        <div className="mx-auto flex max-w-7xl items-center gap-2 px-5 py-4 text-sm text-gray-500 sm:px-8 lg:px-10">
-          <Link href="/" className="transition hover:text-[#286C35]">
-            Home
-          </Link>
-
-          <ChevronRight size={14} />
-
-          <Link
-            href="/applications"
-            className="transition hover:text-[#286C35]"
-          >
-            Applications
-          </Link>
-
-          <ChevronRight size={14} />
-
-          <span className="font-medium text-[#286C35]">
-            {application.title}
-          </span>
-        </div>
-      </div>
-
+ 
       {/* APPLICATION HERO */}
       <section className="overflow-hidden bg-[#F5F8F4]">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-24">
@@ -251,9 +228,6 @@ async function ApplicationDetailContent({ params }: Props) {
               </p>
             </div>
 
-            <span className="text-sm font-semibold text-[#398A42]">
-              {application.gallery.length} Images
-            </span>
           </div>
         </ScrollReveal>
 

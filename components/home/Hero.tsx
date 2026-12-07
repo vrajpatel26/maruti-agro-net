@@ -4,7 +4,7 @@ import { ArrowDown, ArrowRight, Play } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section className="relative isolate flex min-h-[680px] items-center overflow-hidden bg-[#071b12] sm:min-h-[740px] lg:min-h-[820px]">
+    <section className="relative isolate flex min-h-[calc(100svh-80px)] items-center overflow-hidden bg-[#071b12]">
 
       {/* Background video */}
       <video
@@ -28,7 +28,7 @@ export default function Hero() {
       <div className="absolute inset-0 -z-10 bg-[#0B2A19]/15" />
 
       {/* Hero content */}
-      <div className="mx-auto w-full max-w-[1440px] px-6 py-28 sm:px-10 lg:px-16">
+     <div className="mx-auto w-full max-w-[1440px] px-6 py-12 sm:px-10 sm:py-14 lg:px-16 lg:py-16">
         <div className="max-w-3xl">
 
           {/* <div className="hero-reveal mb-7 inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-4 py-2 backdrop-blur-md">
@@ -39,7 +39,7 @@ export default function Hero() {
           </div> */}
 
           <h1 className="hero-reveal hero-delay-1 text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-6xl">
-           Stronger Shade Nets.
+            Stronger Shade Nets.
             <span className="mt-2 block text-green-400">
               Smarter Netting Solutions
             </span>
@@ -69,7 +69,7 @@ export default function Hero() {
             </Link>
           </div>
 
-          <div className="hero-reveal hero-delay-4 mt-16 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-white/70">
+          <div className="hero-reveal hero-delay-4 mt-8 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-white/70">
             <ArrowDown className="h-4 w-4 animate-bounce" />
             Discover Our Solutions
           </div>

@@ -90,6 +90,7 @@ export default function Footer() {
                             <span className="text-xs font-semibold tracking-wide text-white/85">
                                 Quality Netting Solutions
                             </span>
+
                         </div>
                     </div>
 
@@ -237,24 +238,7 @@ export default function Footer() {
                     </div>
                 </div>
 
-                {/* APPLICATION LINKS */}
-                <div className="mt-16 border-t border-white/10 pt-9">
-                    <h3 className="text-sm font-bold uppercase tracking-[1.5px] text-white/90">
-                        Applications
-                    </h3>
 
-                    <div className="mt-5 flex flex-wrap gap-x-7 gap-y-4">
-                        {applicationLinks.map((link) => (
-                            <Link
-                                key={link.href}
-                                href={link.href}
-                                className="text-xs text-white/55 transition-colors duration-300 hover:text-[#A7D9A9] sm:text-sm"
-                            >
-                                {link.label}
-                            </Link>
-                        ))}
-                    </div>
-                </div>
             </div>
 
             {/* BOTTOM FOOTER */}
@@ -265,7 +249,7 @@ export default function Footer() {
                         All rights reserved.
                     </p>
 
-                
+
                 </div>
             </div>
         </footer>

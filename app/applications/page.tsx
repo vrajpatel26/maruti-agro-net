@@ -23,17 +23,17 @@ export default function ApplicationsPage() {
 
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102D1C]/95 via-[#153D27]/80 to-[#173D25]/40" />
 
-        <div className="mx-auto flex min-h-[430px] max-w-7xl items-center px-5 py-20 sm:px-8 lg:min-h-[510px] lg:px-10">
-          <div className="max-w-3xl">
+        <div className="mx-auto flex min-h-[390px] max-w-7xl items-center px-5 py-16 sm:min-h-[420px] sm:px-8 sm:py-18 lg:min-h-[460px] lg:px-10 lg:py-20">
+          <div className="max-w-2xl">
             <ScrollReveal>
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[2px] text-white">
-                <span className="h-2 w-2 rounded-full bg-[#8CD49A]" />
-                Our Applications
-              </div>
+              <span className="inline-flex items-center gap-3 text-sm font-bold uppercase tracking-[0.2em] text-[#A7D9A9]">
+                <span className="h-[2px] w-8 bg-[#A7D9A9]" />
+                Our Application
+              </span>
             </ScrollReveal>
 
             <ScrollReveal delay={100}>
-              <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-7xl">
+              <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl lg:text-6xl">
                 Shade Net Solutions
                 <span className="mt-2 block text-[#A7D9A9]">
                   For Every Application.

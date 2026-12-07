@@ -115,6 +115,18 @@ export default function Header() {
     setMobileAboutOpen(false);
     setMobileProductsOpen(false);
 
+    // Scroll to the top when navigating to a new page.
+    // Preserve anchor navigation such as /about-us#manufacturing.
+    if (!window.location.hash) {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "instant" as ScrollBehavior,
+      });
+
+      previousScrollY.current = 0;
+      setHeaderVisible(true);
+    }
   }, [pathname]);
 
   useEffect(() => {
@@ -340,7 +352,10 @@ export default function Header() {
                 : "text-[#647067] hover:bg-[#F1F7EF] hover:text-[#398A42]"
                 }`}
               onClick={() => {
-                setCurrentHash(link.href.includes("#") ? `#${link.href.split("#")[1]}` : "");
+                setCurrentHash(
+                  link.href.includes("#") ? `#${link.href.split("#")[1]}` : ""
+                );
+                setMobileOpen(false);
               }}
             >
               {link.label}

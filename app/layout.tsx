@@ -7,6 +7,7 @@ import Footer from "@/components/layout/Footer";
 import "react-country-state-city/dist/react-country-state-city.css";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import WhatsAppButton from "@/components/layout/WhatsAppButton";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -42,6 +43,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
 
         {!isComingSoon && <Footer />}
+
+        <WhatsAppButton />
 
         <ToastContainer
           position="top-right"

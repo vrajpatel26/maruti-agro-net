@@ -50,6 +50,12 @@ const productLinks = [
     href: "/products/parking-shade-nets",
     image: "/images/products/parking-nets.jpeg",
   },
+  {
+    label: "Shade Density",
+    description: "Explore 35%, 50%, 75% and 90% shade net options.",
+    href: "/products/shade-density",
+    image: "/images/products/shade-net-35.jpeg",
+  },
 ];
 
 
@@ -254,7 +260,7 @@ export default function Header() {
                 </h3>
               </div>
               <span className="rounded-full bg-[#F1F7EF] px-3 py-1 text-xs font-semibold text-[#398A42]">
-                5 Categories
+                6 Categories
               </span>
             </div>
 

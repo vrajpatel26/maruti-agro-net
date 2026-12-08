@@ -122,48 +122,62 @@ export default function AboutUsPage() {
   return (
     <main className="overflow-hidden bg-white">
 
-      {/* =================================
-          PAGE HERO
-      ================================== */}
 
-      <section className="relative flex min-h-[480px] items-center bg-[#10251b] sm:min-h-[540px] lg:min-h-[600px]">
+{/* =================================
+    PAGE HERO
+================================== */}
 
-        <Image
-          src="/images/machinery/machine-2.jpeg"
-          alt="Maruti Agro Net Industries"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
+<section className="relative flex min-h-[480px] items-center bg-[#10251b] sm:min-h-[540px] lg:min-h-[600px]">
 
-        <div className="absolute inset-0 bg-gradient-to-r from-[#071b12]/95 via-[#071b12]/75 to-[#071b12]/35" />
+  {/* DESKTOP IMAGE */}
+  <Image
+    src="/images/cover-image.png"
+    alt="Maruti Agro Net Industries"
+    fill
+    priority
+    sizes="100vw"
+    className="hidden object-cover lg:block"
+  />
 
-        <div className="relative mx-auto w-full max-w-[1440px] px-6 py-20 sm:px-10 sm:py-24 lg:px-16 lg:py-28">
-          <Reveal className="max-w-3xl">
+  {/* MOBILE AND TABLET IMAGE */}
+  <Image
+    src="/images/cover-image-mobile.png"
+    alt="Maruti Agro Net Industries"
+    fill
+    priority
+    sizes="100vw"
+    className="object-cover lg:hidden"
+  />
 
-            <span className="inline-flex items-center gap-3 text-sm font-bold uppercase tracking-[0.2em] text-green-400">
-              <span className="h-[2px] w-8 bg-green-400" />
-              Who We Are
-            </span>
+  {/* IMAGE OVERLAY */}
+  <div className="absolute inset-0 bg-gradient-to-r from-[#071b12]/95 via-[#071b12]/75 to-[#071b12]/35" />
 
-            <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl lg:text-6xl">
-              About
-              <span className="block text-green-400">
-                Maruti Agro Net
-              </span>
-              <span className="block">Industries</span>
-            </h1>
+  <div className="relative mx-auto w-full max-w-[1440px] px-6 py-20 sm:px-10 sm:py-24 lg:px-16 lg:py-28">
+    <Reveal className="max-w-3xl">
 
-            <p className="mt-6 max-w-2xl text-base leading-8 text-white/80 sm:text-lg">
-              Discover our journey, the people behind our company
-              and the values that guide our approach to shade net
-              manufacturing.
-            </p>
+      <span className="inline-flex items-center gap-3 text-sm font-bold uppercase tracking-[0.2em] text-green-400">
+        <span className="h-[2px] w-8 bg-green-400" />
+        Who We Are
+      </span>
 
-          </Reveal>
-        </div>
-      </section>
+      <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl lg:text-6xl">
+        About
+        <span className="block text-green-400">
+          Maruti Agro Net
+        </span>
+        <span className="block">Industries</span>
+      </h1>
+
+      <p className="mt-6 max-w-2xl text-base leading-8 text-white/80 sm:text-lg">
+        Discover our journey, the people behind our company
+        and the values that guide our approach to shade net
+        manufacturing.
+      </p>
+
+    </Reveal>
+  </div>
+</section>
+
 
 
       {/* =================================

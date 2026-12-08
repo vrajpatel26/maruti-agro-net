@@ -186,10 +186,13 @@ export default function ProductsPage() {
                 </div>
             </section>
 
-            {/* SHADE DENSITIES */}
-            <section className="bg-[#F5F8F4] py-20 lg:py-24">
-                <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
 
+
+            {/* SHADE DENSITIES */}
+            <section className="bg-[#F5F8F4] py-16 sm:py-20 lg:py-24">
+                <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
+
+                    {/* SECTION HEADING */}
                     <div className="mx-auto max-w-3xl text-center">
 
                         <ScrollReveal>
@@ -213,40 +216,65 @@ export default function ProductsPage() {
 
                     </div>
 
-                    <div className="mt-12 grid grid-cols-2 gap-5 lg:grid-cols-4">
-                        {shadeOptions.map((option, index) => (
-                            <ScrollReveal
-                                key={option.percentage}
-                                delay={index * 100}
-                                className="h-full"
-                            >
-                                <div className="group overflow-hidden rounded-2xl border border-[#E4EBE1] bg-white p-4 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl sm:p-5">
-                                    <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#F1F5EF]">
-                                        <Image
-                                            src={option.image}
-                                            alt={`${option.percentage} shade net`}
-                                            fill
-                                            sizes="(max-width: 1024px) 50vw, 25vw"
-                                            className="object-cover transition-transform duration-500 group-hover:scale-110"
-                                        />
-                                    </div>
+                    {/* SHADE DENSITY CARDS */}
+                    <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
 
-                                    <div className="mt-5 text-center">
-                                        <h3 className="text-3xl font-extrabold text-[#286C35]">
-                                            {option.percentage}
-                                        </h3>
+                        {shadeOptions.map((option, index) => {
+                            const densitySlug = `${option.percentage.replace("%", "")}-shade-net`;
 
-                                        <p className="mt-2 text-sm font-semibold text-[#455347]">
-                                            {option.title}
-                                        </p>
-                                    </div>
-                                </div>
-                            </ScrollReveal>
-                        ))}
+                            return (
+                                <ScrollReveal
+                                    key={option.percentage}
+                                    delay={index * 100}
+                                    className="h-full"
+                                >
+                                    <Link
+                                        href={`/products/shade-density/${densitySlug}`}
+                                        aria-label={`Explore ${option.percentage} shade net`}
+                                        className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E4EBE1] bg-white p-4 transition-all duration-300 hover:-translate-y-2 hover:border-[#BBD5B9] hover:shadow-[0_18px_40px_rgba(38,88,45,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#398A42] focus-visible:ring-offset-4 sm:p-5"
+                                    >
+
+                                        {/* IMAGE */}
+                                        <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#F1F5EF]">
+                                            <Image
+                                                src={option.image}
+                                                alt={`${option.percentage} shade net`}
+                                                fill
+                                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                                                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                                            />
+
+                                            <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/5" />
+                                        </div>
+
+                                        {/* CONTENT */}
+                                        <div className="flex flex-1 flex-col items-center pt-5 text-center">
+
+                                            <h3 className="text-3xl font-extrabold text-[#286C35]">
+                                                {option.percentage}
+                                            </h3>
+
+                                            <p className="mt-2 text-sm font-semibold text-[#455347]">
+                                                {option.title}
+                                            </p>
+
+                                            <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#398A42] transition-all duration-300 group-hover:gap-3">
+                                                Explore Product
+                                                <ArrowUpRight size={16} />
+                                            </span>
+
+                                        </div>
+
+                                    </Link>
+                                </ScrollReveal>
+                            );
+                        })}
+
                     </div>
 
                 </div>
             </section>
+
 
             {/* AVAILABLE COLOURS */}
             <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-10 lg:py-24">

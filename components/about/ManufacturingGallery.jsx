@@ -8,8 +8,8 @@ const machineImages = [
   { src: "/images/machinery/machine-1.jpeg", alt: "Industrial press machine" },
   { src: "/images/machinery/machine-2.jpeg", alt: "Shade net processing machine" },
   { src: "/images/machinery/machine-3.jpeg", alt: "Industrial production machinery" },
-  { src: "/images/machinery/machine-4.jpeg", alt: "Shade net manufacturing machine" },
-  { src: "/images/machinery/machine-5.jpeg", alt: "Shade net production equipment" },
+  { src: "/images/machinery/machine-4.png", alt: "Shade net manufacturing machine" },
+  { src: "/images/machinery/machine-5.png", alt: "Shade net production equipment" },
   { src: "/images/machinery/machine-6.jpeg", alt: "Industrial manufacturing equipment" },
 ];
 

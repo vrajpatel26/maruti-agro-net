@@ -94,23 +94,24 @@ export default function Footer() {
                         </div>
                     </div>
 
+
                     {/* QUICK LINKS */}
                     <div className="lg:col-span-2">
                         <h3 className="text-base font-bold text-white">
                             Quick Links
                         </h3>
 
-                        <div className="mt-6 space-y-4">
+                        <div className="mt-6 flex flex-col gap-4">
                             {quickLinks.map((link) => (
                                 <Link
                                     key={link.href}
                                     href={link.href}
-                                    className="group flex w-fit items-center gap-2 text-sm text-white/65 transition-colors duration-300 hover:text-[#A7D9A9]"
+                                    className="group flex min-h-6 w-fit items-center gap-2 whitespace-nowrap text-sm leading-6 text-white/65 transition-colors duration-300 hover:text-[#A7D9A9]"
                                 >
                                     <span>{link.label}</span>
                                     <ArrowUpRight
                                         size={13}
-                                        className="opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
+                                        className="shrink-0 opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
                                     />
                                 </Link>
                             ))}
@@ -123,12 +124,12 @@ export default function Footer() {
                             Our Products
                         </h3>
 
-                        <div className="mt-6 space-y-4">
+                        <div className="mt-6 flex flex-col gap-4">
                             {productLinks.map((link) => (
                                 <Link
                                     key={link.href}
                                     href={link.href}
-                                    className="group flex w-fit items-center gap-2 text-sm leading-6 text-white/65 transition-colors duration-300 hover:text-[#A7D9A9]"
+                                    className="group flex min-h-6 w-fit items-center gap-2 whitespace-nowrap text-sm leading-6 text-white/65 transition-colors duration-300 hover:text-[#A7D9A9]"
                                 >
                                     <span>{link.label}</span>
                                     <ArrowUpRight
@@ -139,6 +140,7 @@ export default function Footer() {
                             ))}
                         </div>
                     </div>
+
 
                     {/* CONTACT INFORMATION */}
                     <div className="lg:col-span-3">

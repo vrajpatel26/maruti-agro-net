@@ -242,12 +242,6 @@ async function ProductDetailContent({ params }: Props) {
                     ))}
                 </div>
 
-                <ScrollReveal delay={150}>
-                    <p className="mt-4 text-xs leading-6 text-gray-500">
-                        Specifications shown are preliminary placeholders and must be
-                        confirmed with the company before publication.
-                    </p>
-                </ScrollReveal>
 
             </section>
 

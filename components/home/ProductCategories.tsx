@@ -12,28 +12,28 @@ const products = [
         title: "35% Shade Net",
         description: "Available in 35% shade density for varied customer requirements.",
         image: "/images/products/shade-net-35.jpeg",
-        href: "/products/35-shade-net",
+        href: "/products/shade-density/35-shade-net",
     },
     {
         percentage: "50%",
         title: "50% Shade Net",
         description: "Manufactured with 50% shade density and multiple colour options.",
         image: "/images/products/shade-net-50.jpeg",
-        href: "/products/50-shade-net",
+        href: "/products/shade-density/50-shade-net",
     },
     {
         percentage: "75%",
         title: "75% Shade Net",
         description: "A 75% shade density option for different customer requirements.",
         image: "/images/products/shade-net-75.jpeg",
-        href: "/products/75-shade-net",
+        href: "/products/shade-density/75-shade-net",
     },
     {
         percentage: "90%",
         title: "90% Shade Net",
         description: "Available in 90% shade density and multiple colour options.",
         image: "/images/products/shade-net-90.jpeg",
-        href: "/products/90-shade-net",
+        href: "/products/shade-density/90-shade-net",
     },
 ];
 
@@ -70,15 +70,15 @@ export default function ProductCategories() {
     return (
         <section
             ref={sectionRef}
-            className="overflow-hidden bg-gray-50 py-20 sm:py-24 lg:py-28"
+            className="overflow-hidden bg-gray-50 py-20 sm:py-20 lg:py-22"
         >
             <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
 
                 {/* Section Heading */}
                 <div
                     className={`mx-auto mb-14 max-w-2xl text-center transition-all duration-1000 ${isVisible
-                            ? "translate-y-0 opacity-100"
-                            : "translate-y-10 opacity-0"
+                        ? "translate-y-0 opacity-100"
+                        : "translate-y-10 opacity-0"
                         }`}
                 >
                     <span className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-green-700">
@@ -107,8 +107,8 @@ export default function ProductCategories() {
                             href={product.href}
                             key={product.percentage}
                             className={`group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-700 hover:-translate-y-2 hover:border-green-200 hover:shadow-xl ${isVisible
-                                    ? "translate-y-0 opacity-100"
-                                    : "translate-y-12 opacity-0"
+                                ? "translate-y-0 opacity-100"
+                                : "translate-y-12 opacity-0"
                                 }`}
                             style={{ transitionDelay: `${index * 120}ms` }}
                         >
@@ -153,8 +153,8 @@ export default function ProductCategories() {
                 {/* Available Colours */}
                 <div
                     className={`mt-16 rounded-2xl border border-gray-100 bg-white p-7 shadow-sm transition-all delay-300 duration-1000 sm:p-10 ${isVisible
-                            ? "translate-y-0 opacity-100"
-                            : "translate-y-10 opacity-0"
+                        ? "translate-y-0 opacity-100"
+                        : "translate-y-10 opacity-0"
                         }`}
                 >
                     <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">

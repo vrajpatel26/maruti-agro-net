@@ -21,7 +21,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Maruti Agro Net Industries",
-  description: "Manufacturer of quality shade net solutions.",
+  description:
+    "Maruti Agro Net Industries is a manufacturer of HDPE shade nets and agricultural netting solutions in Gujarat, India.",
   icons: {
     icon: "/icon.png",
     shortcut: "/icon.png",

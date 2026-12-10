@@ -412,7 +412,7 @@ export default function Header() {
           >
             <div className="relative h-[48px] w-[48px] shrink-0 sm:h-[58px] sm:w-[58px]">
               <Image
-                src="/images/maruti-logo.png"
+                src="/images/final-logo.png"
                 alt="Maruti Agro Net Industries logo"
                 fill
                 priority

@@ -71,7 +71,7 @@ export default function Footer() {
                     <div className="lg:col-span-4">
                         <Link href="/" className="inline-flex items-center">
                             <Image
-                                src="/images/maruti-logo.png"
+                                src="/images/final-logo.png"
                                 alt="Maruti Agro Net Industries"
                                 width={190}
                                 height={75}

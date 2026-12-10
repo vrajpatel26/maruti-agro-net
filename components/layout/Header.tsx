@@ -324,12 +324,14 @@ export default function Header() {
   );
 
 
+
   const mobileDropdown = (
     title: string,
     links: typeof aboutLinks,
     open: boolean,
     setOpen: (value: boolean) => void,
-    active: boolean
+    active: boolean,
+    footerLink?: { label: string; href: string }
   ) => (
     <div className="border-b border-[#EEF1EC]">
       <button
@@ -354,12 +356,14 @@ export default function Header() {
               key={link.href}
               href={link.href}
               className={`block rounded-lg px-3 py-3 text-sm transition-colors ${isActive(link.href)
-                ? "bg-[#F1F7EF] font-semibold text-[#398A42]"
-                : "text-[#647067] hover:bg-[#F1F7EF] hover:text-[#398A42]"
+                  ? "bg-[#F1F7EF] font-semibold text-[#398A42]"
+                  : "text-[#647067] hover:bg-[#F1F7EF] hover:text-[#398A42]"
                 }`}
               onClick={() => {
                 setCurrentHash(
-                  link.href.includes("#") ? `#${link.href.split("#")[1]}` : ""
+                  link.href.includes("#")
+                    ? `#${link.href.split("#")[1]}`
+                    : ""
                 );
                 setMobileOpen(false);
               }}
@@ -367,10 +371,28 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
+
+          {footerLink && (
+            <Link
+              href={footerLink.href}
+              onClick={() => {
+                setCurrentHash("");
+                setMobileOpen(false);
+                setMobileProductsOpen(false);
+              }}
+              className="mt-2 flex items-center justify-between rounded-xl bg-[#F1F7EF] px-4 py-3 transition-colors hover:bg-[#E5F0E2]"
+            >
+              <span className="text-sm font-bold text-[#286C35]">
+                {footerLink.label}
+              </span>
+              <ArrowUpRight size={18} className="text-[#286C35]" />
+            </Link>
+          )}
         </div>
       )}
     </div>
   );
+
 
   return (
     <>
@@ -498,7 +520,11 @@ export default function Header() {
                 productLinks,
                 mobileProductsOpen,
                 setMobileProductsOpen,
-                isActive("/products")
+                isActive("/products"),
+                {
+                  label: "Discover All Products",
+                  href: "/products",
+                }
               )}
 
               <Link

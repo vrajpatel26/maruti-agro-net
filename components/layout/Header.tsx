@@ -70,7 +70,7 @@ export default function Header() {
 
   const [headerVisible, setHeaderVisible] = useState(true);
   const previousScrollY = useRef(0);
-
+  const headerRef = useRef<HTMLElement | null>(null);
 
   const scrollToTopIfCurrentPage = (href: string) => {
     const [targetPath, hash] = href.split("#");
@@ -176,6 +176,27 @@ export default function Header() {
 
     return !currentHash && pathname === path;
   };
+
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const handleOutsideClick = (event: PointerEvent) => {
+      const target = event.target as Node;
+
+      if (headerRef.current && !headerRef.current.contains(target)) {
+        setMobileOpen(false);
+        setMobileAboutOpen(false);
+        setMobileProductsOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", handleOutsideClick);
+
+    return () => {
+      document.removeEventListener("pointerdown", handleOutsideClick);
+    };
+  }, [mobileOpen]);
 
   const isAboutActive = pathname === "/about-us";
 
@@ -424,6 +445,7 @@ export default function Header() {
   return (
     <>
       <header
+        ref={headerRef}
         className={`fixed left-0 top-0 z-50 w-full border-b border-[#E9EEE7] bg-white transition-transform duration-300 ease-in-out ${headerVisible || mobileOpen
           ? "translate-y-0"
           : "-translate-y-full"
@@ -533,7 +555,12 @@ export default function Header() {
             >
               <Link
                 href="/"
-                onClick={() => scrollToTopIfCurrentPage("/")}
+                onClick={() => {
+                  scrollToTopIfCurrentPage("/");
+                  setMobileOpen(false);
+                  setMobileAboutOpen(false);
+                  setMobileProductsOpen(false);
+                }}
                 className={`border-b border-[#EEF1EC] py-4 text-sm font-semibold ${isActive("/") ? "text-[#398A42]" : "text-[#303A32]"
                   }`}
               >
@@ -562,7 +589,12 @@ export default function Header() {
 
               <Link
                 href="/applications"
-                onClick={() => scrollToTopIfCurrentPage("/applications")}
+                onClick={() => {
+                  scrollToTopIfCurrentPage("/applications");
+                  setMobileOpen(false);
+                  setMobileAboutOpen(false);
+                  setMobileProductsOpen(false);
+                }}
                 className={`border-b border-[#EEF1EC] py-4 text-sm font-semibold ${isActive("/applications")
                   ? "text-[#398A42]"
                   : "text-[#303A32]"
@@ -573,7 +605,12 @@ export default function Header() {
 
               <Link
                 href="/contact-us"
-                onClick={() => scrollToTopIfCurrentPage("/contact-us")}
+                onClick={() => {
+                  scrollToTopIfCurrentPage("/contact-us");
+                  setMobileOpen(false);
+                  setMobileAboutOpen(false);
+                  setMobileProductsOpen(false);
+                }}
                 className={`border-b border-[#EEF1EC] py-4 text-sm font-semibold ${isActive("/contact-us")
                   ? "text-[#398A42]"
                   : "text-[#303A32]"
@@ -584,7 +621,12 @@ export default function Header() {
 
               <Link
                 href="/contact-us#contact-form"
-                onClick={() => scrollToTopIfCurrentPage("/contact-us#contact-form")}
+                onClick={() => {
+                  scrollToTopIfCurrentPage("/contact-us#contact-form");
+                  setMobileOpen(false);
+                  setMobileAboutOpen(false);
+                  setMobileProductsOpen(false);
+                }}
                 className="mt-5 flex items-center justify-center gap-2 rounded-full bg-[#286C35] px-5 py-4 text-sm font-bold text-white transition-colors hover:bg-[#1D5429]"
               >
                 Request a Quote
@@ -593,7 +635,7 @@ export default function Header() {
             </nav>
           </div>
         )}
-      </header>
+      </header >
       <div
         aria-hidden="true"
         className="h-[76px] lg:h-[88px]"

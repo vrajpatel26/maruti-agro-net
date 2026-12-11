@@ -504,8 +504,8 @@ export default function Header() {
 
           {/* Desktop CTA */}
           <Link
-            href="/contact-us"
-            onClick={() => scrollToTopIfCurrentPage("/contact-us")}
+            href="/contact-us#contact-form"
+            onClick={() => scrollToTopIfCurrentPage("/contact-us#contact-form")}
             className="hidden shrink-0 items-center gap-2 rounded-full bg-[#286C35] px-5 py-3 text-[14px] font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1D5429] hover:shadow-lg xl:flex"
           >
             Request a Quote
@@ -583,8 +583,8 @@ export default function Header() {
               </Link>
 
               <Link
-                href="/contact-us"
-                onClick={() => scrollToTopIfCurrentPage("/contact-us")}
+                href="/contact-us#contact-form"
+                onClick={() => scrollToTopIfCurrentPage("/contact-us#contact-form")}
                 className="mt-5 flex items-center justify-center gap-2 rounded-full bg-[#286C35] px-5 py-4 text-sm font-bold text-white transition-colors hover:bg-[#1D5429]"
               >
                 Request a Quote

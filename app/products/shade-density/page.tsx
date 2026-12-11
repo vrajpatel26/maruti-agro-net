@@ -248,7 +248,7 @@ export default function ShadeDensityPage() {
             </p>
 
             <Link
-              href="/contact-us"
+              href="/contact-us#contact-form"
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-bold text-[#286C35] transition-all hover:-translate-y-1 hover:bg-[#EAF4E8]"
             >
               Request a Quote

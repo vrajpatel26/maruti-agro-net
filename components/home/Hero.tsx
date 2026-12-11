@@ -53,7 +53,7 @@ export default function Hero() {
 
           <div className="hero-reveal hero-delay-3 mt-10 flex flex-col gap-4 sm:flex-row">
             <Link
-              href="/contact-us"
+              href="/contact-us#contact-form"
               className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-lg bg-green-600 px-7 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-green-500 hover:shadow-xl hover:shadow-green-900/30"
             >
               Request a Quote

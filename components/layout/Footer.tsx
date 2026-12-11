@@ -1,3 +1,4 @@
+"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -7,6 +8,7 @@ import {
     MapPin,
     Phone,
 } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 const quickLinks = [
     { label: "Home", href: "/" },
@@ -61,7 +63,23 @@ const applicationLinks = [
     },
 ];
 
+
 export default function Footer() {
+
+    const pathname = usePathname();
+
+    const scrollToTopIfCurrentPage = (href: string) => {
+        const targetPath = href.split("#")[0];
+
+        if (pathname === targetPath) {
+            window.scrollTo({
+                top: 0,
+                left: 0,
+                behavior: "smooth",
+            });
+        }
+    };
+
     return (
         <footer className="overflow-hidden bg-[#102D1C] text-white">
             {/* MAIN FOOTER */}
@@ -69,7 +87,11 @@ export default function Footer() {
                 <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
                     {/* COMPANY INFORMATION */}
                     <div className="lg:col-span-4">
-                        <Link href="/" className="inline-flex items-center">
+                        <Link
+                            href="/"
+                            onClick={() => scrollToTopIfCurrentPage("/")}
+                            className="inline-flex items-center"
+                        >
                             <Image
                                 src="/images/final-logo.png"
                                 alt="Maruti Agro Net Industries"
@@ -106,6 +128,7 @@ export default function Footer() {
                                 <Link
                                     key={link.href}
                                     href={link.href}
+                                    onClick={() => scrollToTopIfCurrentPage(link.href)}
                                     className="group flex min-h-6 w-fit items-center gap-2 whitespace-nowrap text-sm leading-6 text-white/65 transition-colors duration-300 hover:text-[#A7D9A9]"
                                 >
                                     <span>{link.label}</span>
@@ -129,6 +152,7 @@ export default function Footer() {
                                 <Link
                                     key={link.href}
                                     href={link.href}
+                                    onClick={() => scrollToTopIfCurrentPage(link.href)}
                                     className="group flex min-h-6 w-fit items-center gap-2 whitespace-nowrap text-sm leading-6 text-white/65 transition-colors duration-300 hover:text-[#A7D9A9]"
                                 >
                                     <span>{link.label}</span>

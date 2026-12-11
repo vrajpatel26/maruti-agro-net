@@ -71,6 +71,23 @@ export default function Header() {
   const [headerVisible, setHeaderVisible] = useState(true);
   const previousScrollY = useRef(0);
 
+
+  const scrollToTopIfCurrentPage = (href: string) => {
+    const [targetPath, hash] = href.split("#");
+
+    // Preserve anchor navigation such as /about-us#quality
+    if (hash) return;
+
+    // If the user clicks a link to the current page, scroll to top.
+    if (pathname === targetPath) {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "smooth",
+      });
+    }
+  };
+
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
@@ -127,7 +144,7 @@ export default function Header() {
       window.scrollTo({
         top: 0,
         left: 0,
-        behavior: "instant" as ScrollBehavior,
+        behavior: "smooth",
       });
 
       previousScrollY.current = 0;
@@ -200,7 +217,14 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 onClick={() => {
-                  setCurrentHash(link.href.includes("#") ? `#${link.href.split("#")[1]}` : "");
+                  scrollToTopIfCurrentPage(link.href);
+
+                  setCurrentHash(
+                    link.href.includes("#")
+                      ? `#${link.href.split("#")[1]}`
+                      : ""
+                  );
+
                   setActiveDropdown(null);
                 }}
                 className={`block rounded-lg px-4 py-3 text-sm font-medium transition-colors ${isActive(link.href)
@@ -269,6 +293,7 @@ export default function Header() {
                 <Link
                   key={product.href}
                   href={product.href}
+                  onClick={() => scrollToTopIfCurrentPage(product.href)}
                   className="group flex items-center gap-3 rounded-xl p-3 transition-all duration-300 hover:bg-[#F1F7EF]"
                 >
                   <div className="relative h-[72px] w-[78px] shrink-0 overflow-hidden rounded-lg bg-[#EAF1E8]">
@@ -356,10 +381,11 @@ export default function Header() {
               key={link.href}
               href={link.href}
               className={`block rounded-lg px-3 py-3 text-sm transition-colors ${isActive(link.href)
-                  ? "bg-[#F1F7EF] font-semibold text-[#398A42]"
-                  : "text-[#647067] hover:bg-[#F1F7EF] hover:text-[#398A42]"
+                ? "bg-[#F1F7EF] font-semibold text-[#398A42]"
+                : "text-[#647067] hover:bg-[#F1F7EF] hover:text-[#398A42]"
                 }`}
               onClick={() => {
+                scrollToTopIfCurrentPage(link.href);
                 setCurrentHash(
                   link.href.includes("#")
                     ? `#${link.href.split("#")[1]}`
@@ -376,6 +402,7 @@ export default function Header() {
             <Link
               href={footerLink.href}
               onClick={() => {
+                scrollToTopIfCurrentPage(footerLink.href);
                 setCurrentHash("");
                 setMobileOpen(false);
                 setMobileProductsOpen(false);
@@ -407,6 +434,7 @@ export default function Header() {
           {/* Company Branding */}
           <Link
             href="/"
+            onClick={() => scrollToTopIfCurrentPage("/")}
             className="flex min-w-0 items-center gap-2.5 sm:gap-3"
             aria-label="Maruti Agro Net Industries - Home"
           >
@@ -438,6 +466,7 @@ export default function Header() {
           >
             <Link
               href="/"
+              onClick={() => scrollToTopIfCurrentPage("/")}
               className={`text-[15px] font-semibold transition-colors ${isActive("/")
                 ? "text-[#398A42]"
                 : "text-[#303A32] hover:text-[#398A42]"
@@ -452,6 +481,7 @@ export default function Header() {
 
             <Link
               href="/applications"
+              onClick={() => scrollToTopIfCurrentPage("/applications")}
               className={`text-[15px] font-semibold transition-colors ${isActive("/applications")
                 ? "text-[#398A42]"
                 : "text-[#303A32] hover:text-[#398A42]"
@@ -462,6 +492,7 @@ export default function Header() {
 
             <Link
               href="/contact-us"
+              onClick={() => scrollToTopIfCurrentPage("/contact-us")}
               className={`text-[15px] font-semibold transition-colors ${isActive("/contact-us")
                 ? "text-[#398A42]"
                 : "text-[#303A32] hover:text-[#398A42]"
@@ -474,6 +505,7 @@ export default function Header() {
           {/* Desktop CTA */}
           <Link
             href="/contact-us"
+            onClick={() => scrollToTopIfCurrentPage("/contact-us")}
             className="hidden shrink-0 items-center gap-2 rounded-full bg-[#286C35] px-5 py-3 text-[14px] font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1D5429] hover:shadow-lg xl:flex"
           >
             Request a Quote
@@ -501,6 +533,7 @@ export default function Header() {
             >
               <Link
                 href="/"
+                onClick={() => scrollToTopIfCurrentPage("/")}
                 className={`border-b border-[#EEF1EC] py-4 text-sm font-semibold ${isActive("/") ? "text-[#398A42]" : "text-[#303A32]"
                   }`}
               >
@@ -529,6 +562,7 @@ export default function Header() {
 
               <Link
                 href="/applications"
+                onClick={() => scrollToTopIfCurrentPage("/applications")}
                 className={`border-b border-[#EEF1EC] py-4 text-sm font-semibold ${isActive("/applications")
                   ? "text-[#398A42]"
                   : "text-[#303A32]"
@@ -539,6 +573,7 @@ export default function Header() {
 
               <Link
                 href="/contact-us"
+                onClick={() => scrollToTopIfCurrentPage("/contact-us")}
                 className={`border-b border-[#EEF1EC] py-4 text-sm font-semibold ${isActive("/contact-us")
                   ? "text-[#398A42]"
                   : "text-[#303A32]"
@@ -549,6 +584,7 @@ export default function Header() {
 
               <Link
                 href="/contact-us"
+                onClick={() => scrollToTopIfCurrentPage("/contact-us")}
                 className="mt-5 flex items-center justify-center gap-2 rounded-full bg-[#286C35] px-5 py-4 text-sm font-bold text-white transition-colors hover:bg-[#1D5429]"
               >
                 Request a Quote

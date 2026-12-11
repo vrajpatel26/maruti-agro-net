@@ -24,9 +24,9 @@ export const metadata: Metadata = {
   description:
     "Maruti Agro Net Industries is a manufacturer of HDPE shade nets and agricultural netting solutions in Gujarat, India.",
   icons: {
-    icon: "/icon.png",
-    shortcut: "/icon.png",
-    apple: "/icon.png",
+    icon: "/images/final-logo.png",
+    shortcut: "/images/final-logo.png",
+    apple: "/images/final-logo.png",
   },
 };
 

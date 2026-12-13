@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useRef ,useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2, ChevronDown } from "lucide-react";
 import {
   GetCountries,
@@ -47,6 +47,7 @@ type LocationDropdownProps = {
   disabled?: boolean;
   activeDropdown: string | null;
   setActiveDropdown: (id: string | null) => void;
+  error?: string;
 };
 
 
@@ -60,6 +61,7 @@ function LocationDropdown({
   disabled = false,
   activeDropdown,
   setActiveDropdown,
+  error,
 }: LocationDropdownProps) {
   const [query, setQuery] = useState("");
 
@@ -80,7 +82,10 @@ function LocationDropdown({
   }
   return (
     <div className="relative">
-      <label className="block text-sm font-semibold text-[#344437]">
+      <label
+        htmlFor={id}
+        className="block text-sm font-semibold text-[#344437]"
+      >
         {label} *
       </label>
 
@@ -92,6 +97,8 @@ function LocationDropdown({
           placeholder={placeholder}
           disabled={disabled}
           autoComplete="off"
+          aria-invalid={!!error}
+          aria-describedby={error ? `${id}-error` : undefined}
           className={`${inputClass} ${disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
           onClick={toggleDropdown}
           onChange={(event) => {
@@ -225,22 +232,22 @@ export default function ContactForm() {
   const phoneCountryDropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-  function handleClickOutside(event: PointerEvent) {
-    if (
-      phoneCountryDropdownRef.current &&
-      !phoneCountryDropdownRef.current.contains(event.target as Node)
-    ) {
-      setPhoneCountryDropdownOpen(false);
-      setPhoneCountrySearch("");
+    function handleClickOutside(event: PointerEvent) {
+      if (
+        phoneCountryDropdownRef.current &&
+        !phoneCountryDropdownRef.current.contains(event.target as Node)
+      ) {
+        setPhoneCountryDropdownOpen(false);
+        setPhoneCountrySearch("");
+      }
     }
-  }
 
-  document.addEventListener("pointerdown", handleClickOutside);
+    document.addEventListener("pointerdown", handleClickOutside);
 
-  return () => {
-    document.removeEventListener("pointerdown", handleClickOutside);
-  };
-}, []);
+    return () => {
+      document.removeEventListener("pointerdown", handleClickOutside);
+    };
+  }, []);
 
   useEffect(() => {
     GetCountries().then((result) => {
@@ -550,10 +557,16 @@ export default function ContactForm() {
                   setFieldErrors((prev) => ({ ...prev, fullName: "" }))
                 }
                 required
+                aria-invalid={!!fieldErrors.fullName}
+                aria-describedby={fieldErrors.fullName ? "fullName-error" : undefined}
               />
 
               {fieldErrors.fullName && (
-                <p className="mt-1.5 text-xs font-medium text-red-600" role="alert">
+                <p
+                  id="fullName-error"
+                  className="mt-1.5 text-xs font-medium text-red-600"
+                  role="alert"
+                >
                   {fieldErrors.fullName}
                 </p>
               )}
@@ -574,7 +587,7 @@ export default function ContactForm() {
                     onClick={() => {
                       setPhoneCountryDropdownOpen((previous) => !previous);
                       setPhoneCountrySearch("");
-                      
+
                     }}
                     className="flex h-full items-center gap-2 rounded-l-xl px-3 text-sm text-[#263A2A] hover:bg-[#EDF5EB] cursor-pointer"
                     aria-label="Select phone country code"
@@ -611,6 +624,7 @@ export default function ContactForm() {
                         }
                         placeholder="Search country..."
                         autoFocus
+                        
                         className="w-full border-b text-black border-[#E2E9DF] px-3 py-3 text-sm outline-none focus:border-[#398A42]"
                       />
 
@@ -674,8 +688,10 @@ export default function ContactForm() {
                   }}
                   placeholder="Enter your number"
                   autoComplete="tel-national"
+                  
                   className="min-w-0 flex-1 rounded-r-xl bg-transparent px-3 py-3.5 text-sm text-[#263A2A] outline-none placeholder:text-gray-400"
                   required
+                  
                 />
 
                 <input
@@ -690,7 +706,7 @@ export default function ContactForm() {
               </div>
 
               {fieldErrors.phone && (
-                <p className="mt-1.5 text-xs font-medium text-red-600" role="alert">
+                <p id="phone-error" className="mt-1.5 text-xs font-medium text-red-600" role="alert">
                   {fieldErrors.phone}
                 </p>
               )}
@@ -715,10 +731,12 @@ export default function ContactForm() {
                 setFieldErrors((prev) => ({ ...prev, email: "" }))
               }
               required
+              aria-invalid={!!fieldErrors.email}
+              aria-describedby={fieldErrors.email ? "email-error" : undefined}
             />
 
             {fieldErrors.email && (
-              <p className="mt-1.5 text-xs font-medium text-red-600" role="alert">
+              <p id="email-error" className="mt-1.5 text-xs font-medium text-red-600" role="alert">
                 {fieldErrors.email}
               </p>
             )}
@@ -752,6 +770,7 @@ export default function ContactForm() {
               value={product}
               activeDropdown={activeDropdown}
               setActiveDropdown={setActiveDropdown}
+              error={fieldErrors.product}
               onChange={(value) => {
                 setProduct(value);
                 setFieldErrors((prev) => ({ ...prev, product: "" }));
@@ -766,7 +785,7 @@ export default function ContactForm() {
             />
 
             {fieldErrors.product && (
-              <p className="mt-1.5 text-xs font-medium text-red-600" role="alert">
+              <p id="product-error" className="mt-1.5 text-xs font-medium text-red-600" role="alert">
                 {fieldErrors.product}
               </p>
             )}
@@ -783,6 +802,7 @@ export default function ContactForm() {
               value={density}
               activeDropdown={activeDropdown}
               setActiveDropdown={setActiveDropdown}
+              error={fieldErrors.density}
               onChange={(value) => {
                 setDensity(value);
                 setFieldErrors((prev) => ({ ...prev, density: "" }));
@@ -797,7 +817,7 @@ export default function ContactForm() {
             />
 
             {fieldErrors.density && (
-              <p className="mt-1.5 text-xs font-medium text-red-600" role="alert">
+              <p id="density-error" className="mt-1.5 text-xs font-medium text-red-600" role="alert">
                 {fieldErrors.density}
               </p>
             )}
@@ -812,6 +832,7 @@ export default function ContactForm() {
             value={country}
             activeDropdown={activeDropdown}
             setActiveDropdown={setActiveDropdown}
+            error={fieldErrors.country}
             onChange={(value) => {
               setCountry(value);
               setState(null);
@@ -833,7 +854,7 @@ export default function ContactForm() {
           />
 
           {fieldErrors.country && (
-            <p className="mt-1.5 text-xs font-medium text-red-600" role="alert">
+            <p id="country-error" className="mt-1.5 text-xs font-medium text-red-600" role="alert">
               {fieldErrors.country}
             </p>
           )}
@@ -861,6 +882,8 @@ export default function ContactForm() {
                   value={manualState}
                   placeholder="Enter your state or region"
                   disabled={!country}
+                  aria-invalid={!!fieldErrors.state}
+                  aria-describedby={fieldErrors.state ? "state-error" : undefined}
                   className={inputClass}
                   onChange={(event) => {
                     setManualState(event.target.value);
@@ -878,6 +901,7 @@ export default function ContactForm() {
                 disabled={!country}
                 activeDropdown={activeDropdown}
                 setActiveDropdown={setActiveDropdown}
+                error={fieldErrors.state}
                 onChange={(value) => {
                   setState(value);
                   setCity(null);
@@ -921,7 +945,7 @@ export default function ContactForm() {
             )}
 
             {fieldErrors.state && (
-              <p className="mt-1.5 text-xs font-medium text-red-600" role="alert">
+              <p id="state-error" className="mt-1.5 text-xs font-medium text-red-600" role="alert">
                 {fieldErrors.state}
               </p>
             )}
@@ -948,6 +972,8 @@ export default function ContactForm() {
                   value={manualCity}
                   placeholder="Enter your city"
                   disabled={!country || (!state && !manualState.trim())}
+                  aria-invalid={!!fieldErrors.city}
+                  aria-describedby={fieldErrors.city ? "city-error" : undefined}
                   className={inputClass}
                   onChange={(event) => {
                     setManualCity(event.target.value);
@@ -965,6 +991,7 @@ export default function ContactForm() {
                 disabled={!country || !state}
                 activeDropdown={activeDropdown}
                 setActiveDropdown={setActiveDropdown}
+                error={fieldErrors.city}
                 onChange={(value) => {
                   setCity(value);
                   setFieldErrors((prev) => ({ ...prev, city: "" }));
@@ -993,7 +1020,7 @@ export default function ContactForm() {
             )}
 
             {fieldErrors.city && (
-              <p className="mt-1.5 text-xs font-medium text-red-600" role="alert">
+              <p id="city-error" className="mt-1.5 text-xs font-medium text-red-600" role="alert">
                 {fieldErrors.city}
               </p>
             )}
@@ -1030,10 +1057,12 @@ export default function ContactForm() {
                 setFieldErrors((prev) => ({ ...prev, message: "" }))
               }
               required
+              aria-invalid={!!fieldErrors.message}
+              aria-describedby={fieldErrors.message ? "message-error" : undefined}
             />
 
             {fieldErrors.message && (
-              <p className="mt-1.5 text-xs font-medium text-red-600" role="alert">
+              <p id="message-error" className="mt-1.5 text-xs font-medium text-red-600" role="alert">
                 {fieldErrors.message}
               </p>
             )}

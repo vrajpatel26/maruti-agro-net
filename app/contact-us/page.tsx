@@ -12,6 +12,28 @@ import {
 } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import ContactForm from "@/components/contact/ContactForm";
+import type { Metadata } from "next";
+
+
+export const metadata: Metadata = {
+  title: "Contact Us | HDPE Shade Net Manufacturer in Gujarat",
+  description:
+    "Contact Maruti Agro Net Industries in Kadi, Gujarat, for HDPE shade nets, agricultural netting solutions, product enquiries and business opportunities.",
+
+  alternates: {
+    canonical: "/contact-us",
+  },
+
+  openGraph: {
+    title: "Contact Us | Maruti Agro Net Industries",
+    description:
+      "Get in touch with Maruti Agro Net Industries for HDPE shade net product enquiries and business discussions.",
+    url: "/contact-us",
+    siteName: "Maruti Agro Net Industries",
+    type: "website",
+  },
+};
+
 
 const contactDetails = [
   {
@@ -40,9 +62,59 @@ const contactDetails = [
   },
 ];
 
+
+const contactPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  name: "Contact Maruti Agro Net Industries",
+  url: "https://www.marutiagronet.com/contact-us",
+  description:
+    "Contact Maruti Agro Net Industries in Kadi, Gujarat, for HDPE shade nets, agricultural netting solutions and business enquiries.",
+  mainEntity: {
+    "@type": "Organization",
+    name: "Maruti Agro Net Industries",
+    url: "https://www.marutiagronet.com",
+    telephone: ["+91 9898146133", "+91 9104146133"],
+    email: "maruti2022@gmail.com",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "11–12, Rathi Estate, Kadi–Kalyanpura Road, Nani Kadi",
+      addressLocality: "Kadi",
+      postalCode: "382715",
+      addressRegion: "Gujarat",
+      addressCountry: "IN",
+    },
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
+      ],
+      opens: "09:00",
+      closes: "20:00",
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: "+91 9898146133",
+      email: "maruti2022@gmail.com",
+      contactType: "customer service",
+      availableLanguage: "English",
+    },
+  },
+};
+
 export default function ContactUsPage() {
   return (
     <main className="overflow-hidden bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactPageSchema) }}
+      />
 
       {/* CONTACT INFORMATION */}
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-10 lg:py-24">
@@ -52,13 +124,15 @@ export default function ContactUsPage() {
             Contact Information
           </p>
 
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#263A2A] sm:text-4xl">
-            We'd Love to Hear From You
-          </h2>
+          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[#263A2A] sm:text-4xl">
+            Contact Maruti Agro Net Industries
+          </h1>
 
           <p className="mt-5 leading-8 text-gray-600">
-            Reach out to us for product enquiries, business discussions
-            and other information about our netting solutions.
+            Get in touch with Maruti Agro Net Industries for HDPE shade net
+            enquiries, agricultural netting solutions and business opportunities.
+            Visit our factory in Kadi, Gujarat, or contact our team to discuss
+            your requirements.
           </p>
         </ScrollReveal>
 
@@ -89,21 +163,48 @@ export default function ContactUsPage() {
                   {item.title}
                 </h3>
 
+
                 {/* Value */}
-                <p
-                  className={`mt-3 break-words text-base font-semibold ${isFactory
+                {item.title === "Call Us" ? (
+                  <a
+                    href={`tel:${item.value.replace(/\s/g, "")}`}
+                    className="mt-3 block break-words text-base font-semibold text-[#398A42] hover:underline"
+                  >
+                    {item.value}
+                  </a>
+                ) : item.title === "Email Us" ? (
+                  <a
+                    href={`mailto:${item.value}`}
+                    className="mt-3 block break-words text-base font-semibold text-[#398A42] hover:underline"
+                  >
+                    {item.value}
+                  </a>
+                ) : (
+                  <p
+                    className={`mt-3 break-words text-base font-semibold ${isFactory
                       ? "text-[#398A42] transition-colors group-hover:text-[#205D2D]"
                       : "text-[#398A42]"
-                    }`}
-                >
-                  {item.value}
-                </p>
+                      }`}
+                  >
+                    {item.value}
+                  </p>
+                )}
+
 
                 {/* Description */}
                 {item.description && (
-                  <p className="mt-3 break-words text-base font-semibold text-[#398A42]">
-                    {item.description}
-                  </p>
+                  item.title === "Call Us" ? (
+                    <a
+                      href={`tel:${item.description.replace(/\s/g, "")}`}
+                      className="mt-3 block break-words text-base font-semibold text-[#398A42] hover:underline"
+                    >
+                      {item.description}
+                    </a>
+                  ) : (
+                    <p className="mt-3 break-words text-base font-semibold text-[#398A42]">
+                      {item.description}
+                    </p>
+                  )
                 )}
               </>
             );

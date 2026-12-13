@@ -20,13 +20,46 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Maruti Agro Net Industries",
+  metadataBase: new URL("https://www.marutiagronet.com"),
+
+  title: {
+    default:
+      "Maruti Agro Net Industries | Shade Net Manufacturer in Gujarat",
+    template: "%s | Maruti Agro Net Industries",
+  },
+
   description:
-    "Maruti Agro Net Industries is a manufacturer of HDPE shade nets and agricultural netting solutions in Gujarat, India.",
+    "Maruti Agro Net Industries manufactures HDPE shade nets and agricultural netting solutions in Gujarat, India. Explore shade nets for agriculture, greenhouses, parking and more.",
+
+  applicationName: "Maruti Agro Net Industries",
+
   icons: {
     icon: "/images/final-logo.png",
     shortcut: "/images/final-logo.png",
     apple: "/images/final-logo.png",
+  },
+
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "Maruti Agro Net Industries",
+    title:
+      "Maruti Agro Net Industries | Shade Net Manufacturer in Gujarat",
+    description:
+      "Explore HDPE shade nets and agricultural netting solutions for farming, greenhouses, parking and other applications.",
+  },
+
+  twitter: {
+    card: "summary",
+    title:
+      "Maruti Agro Net Industries | Shade Net Manufacturer in Gujarat",
+    description:
+      "HDPE shade nets and agricultural netting solutions from Gujarat, India.",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 

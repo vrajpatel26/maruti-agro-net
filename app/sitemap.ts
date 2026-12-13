@@ -1,4 +1,3 @@
-
 import type { MetadataRoute } from "next";
 import { products } from "../data/products";
 import { applications } from "../data/applications";
@@ -6,8 +5,6 @@ import { applications } from "../data/applications";
 const baseUrl = "https://www.marutiagronet.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
   const staticPages = [
     "",
     "/about-us",
@@ -17,7 +14,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact-us",
   ];
 
-  const productPages = products.map((product) => `/products/${product.slug}`);
+  const productPages = products.map(
+    (product) => `/products/${product.slug}`
+  );
 
   const applicationPages = applications.map(
     (application) => `/applications/${application.slug}`
@@ -39,7 +38,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return allPages.map((page) => ({
     url: `${baseUrl}${page}`,
-    lastModified,
     changeFrequency: page === "" ? "weekly" : "monthly",
     priority: page === "" ? 1 : 0.8,
   }));

@@ -57,11 +57,10 @@ function Reveal({
       style={{
         transitionDelay: visible ? `${delay}ms` : "0ms",
       }}
-      className={`transition-all duration-1000 ${
-        visible
-          ? "translate-y-0 opacity-100"
-          : "translate-y-10 opacity-0"
-      } ${className}`}
+      className={`transition-all duration-1000 ${visible
+        ? "translate-y-0 opacity-100"
+        : "translate-y-10 opacity-0"
+        } ${className}`}
     >
       {children}
     </div>
@@ -77,19 +76,19 @@ const values = [
     icon: ShieldCheck,
     title: "Quality Commitment",
     description:
-      "We place importance on product quality and customer requirements.",
+      "We use 100% virgin HDPE raw material across our products and focus on meeting the product requirements discussed with our customers.",
   },
   {
     icon: Handshake,
     title: "Trust & Relationships",
     description:
-      "We value lasting relationships with our customers and business partners.",
+      "We believe in building long-term relationships with customers, traders and business partners through transparent business practices.",
   },
   {
     icon: HeartHandshake,
     title: "Customer Focus",
     description:
-      "We strive to understand customer needs and provide suitable shade net solutions.",
+      "We understand different customer requirements and offer shade net options across multiple densities and colours.",
   },
 ];
 
@@ -103,16 +102,17 @@ const leaders = [
     role: "Founder",
     image: "/images/leadership/vasant-patel-founder-1.jpeg",
     description:
-      "Leading the company's journey with a focus on business development and long-term growth.",
+      "Founder of Maruti Agro Net Industries, guiding the company's business development and long-term direction in the shade net manufacturing industry.",
   },
   {
     name: "Saurabh Patel",
     role: "Co-Founder",
     image: "/images/leadership/saurabh-patel-co-founder-2.jpeg",
     description:
-      "Contributing to the company's growth and its continued development.",
+      "Co-Founder of Maruti Agro Net Industries, contributing to the company's operations, business development and continued growth.",
   },
 ];
+
 
 /* ---------------------------------
    ABOUT US PAGE
@@ -123,60 +123,61 @@ export default function AboutUsPage() {
     <main className="overflow-hidden bg-white">
 
 
-{/* =================================
+      {/* =================================
     PAGE HERO
 ================================== */}
 
-<section className="relative flex min-h-[480px] items-center bg-[#10251b] sm:min-h-[540px] lg:min-h-[600px]">
+      <section className="relative flex min-h-[480px] items-center bg-[#10251b] sm:min-h-[540px] lg:min-h-[600px]">
 
-  {/* DESKTOP IMAGE */}
-  <Image
-    src="/images/cover-image.png"
-    alt="Maruti Agro Net Industries"
-    fill
-    priority
-    sizes="100vw"
-    className="hidden object-cover lg:block"
-  />
+        {/* DESKTOP IMAGE */}
+        <Image
+          src="/images/cover-image.png"
+          alt="Maruti Agro Net Industries - HDPE shade net manufacturer in Gujarat"
+          fill
+          priority
+          sizes="100vw"
+          className="hidden object-cover lg:block"
+        />
 
-  {/* MOBILE AND TABLET IMAGE */}
-  <Image
-    src="/images/cover-image-mobile.png"
-    alt="Maruti Agro Net Industries"
-    fill
-    priority
-    sizes="100vw"
-    className="object-cover lg:hidden"
-  />
+        {/* MOBILE AND TABLET IMAGE */}
+        <Image
+          src="/images/cover-image-mobile.png"
+          alt="Maruti Agro Net Industries - HDPE shade net manufacturer in Gujarat"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover lg:hidden"
+        />
 
-  {/* IMAGE OVERLAY */}
-  <div className="absolute inset-0 bg-gradient-to-r from-[#071b12]/95 via-[#071b12]/75 to-[#071b12]/35" />
+        {/* IMAGE OVERLAY */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#071b12]/95 via-[#071b12]/75 to-[#071b12]/35" />
 
-  <div className="relative mx-auto w-full max-w-[1440px] px-6 py-20 sm:px-10 sm:py-24 lg:px-16 lg:py-28">
-    <Reveal className="max-w-3xl">
+        <div className="relative mx-auto w-full max-w-[1440px] px-6 py-20 sm:px-10 sm:py-24 lg:px-16 lg:py-28">
+          <Reveal className="max-w-3xl">
 
-      <span className="inline-flex items-center gap-3 text-sm font-bold uppercase tracking-[0.2em] text-green-400">
-        <span className="h-[2px] w-8 bg-green-400" />
-        Who We Are
-      </span>
+            <span className="inline-flex items-center gap-3 text-sm font-bold uppercase tracking-[0.2em] text-green-400">
+              <span className="h-[2px] w-8 bg-green-400" />
+              Who We Are
+            </span>
 
-      <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl lg:text-6xl">
-        About
-        <span className="block text-green-400">
-          Maruti Agro Net
-        </span>
-        <span className="block">Industries</span>
-      </h1>
+            <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl lg:text-6xl">
+              About
+              <span className="block text-green-400">
+                Maruti Agro Net
+              </span>
+              <span className="block">Industries</span>
+            </h1>
 
-      <p className="mt-6 max-w-2xl text-base leading-8 text-white/80 sm:text-lg">
-        Discover our journey, the people behind our company
-        and the values that guide our approach to shade net
-        manufacturing.
-      </p>
+            <p className="mt-6 max-w-2xl text-base leading-8 text-white/80 sm:text-lg">
+              Maruti Agro Net Industries is a shade net manufacturer
+              based in Gujarat, India. Since 2022, we have focused on
+              Tape x Tape HDPE shade net manufacturing for agricultural
+              and other practical applications.
+            </p>
 
-    </Reveal>
-  </div>
-</section>
+          </Reveal>
+        </div>
+      </section>
 
 
 
@@ -194,7 +195,7 @@ export default function AboutUsPage() {
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
               <Image
                 src="/images/machinery/machine-2.jpeg"
-                alt="Maruti Agro Net Industries manufacturing facility"
+                alt="Shade net manufacturing machinery at Maruti Agro Net Industries"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover transition-transform duration-700 hover:scale-105"
@@ -224,15 +225,21 @@ export default function AboutUsPage() {
             </h2>
 
             <p className="mt-6 text-base leading-8 text-gray-600">
-              Established in 2022, Maruti Agro Net Industries focuses
-              on Tape x Tape shade net manufacturing and serving
-              different customer requirements.
+              Established in 2022, Maruti Agro Net Industries is a
+              Gujarat-based shade net manufacturer specialising in{" "}
+              <Link href="/products" className="font-medium text-green-700 hover:underline">
+                Tape x Tape shade net manufacturing.
+              </Link>{" "}We manufacture
+              shade nets using 100% virgin HDPE raw material across
+              our product range.
             </p>
 
+
             <p className="mt-4 text-base leading-8 text-gray-600">
-              Through our manufacturing operations and business
-              relationships, we continue to develop our presence
-              in the shade net industry.
+              With total sales exceeding ₹25 crore, a team of more
+              than 40 members and a network of 50+ traders, we
+              continue to develop our manufacturing capabilities
+              and serve customers across different markets.
             </p>
           </Reveal>
 
@@ -266,10 +273,11 @@ export default function AboutUsPage() {
             </h2>
 
             <p className="mt-6 text-base leading-8 text-gray-600">
-              Maruti Agro Net Industries specializes in Tape x Tape
-              shade net manufacturing. Our production operations
-              are supported by machinery used across different
-              stages of manufacturing.
+              Maruti Agro Net Industries specialises in Tape x Tape
+              HDPE shade net manufacturing. We use 100% virgin HDPE
+              raw material across our products and operate dedicated
+              machinery for different stages of the manufacturing
+              process, from film production to net finishing.
             </p>
 
             <h3 className="mt-7 text-lg font-bold text-gray-900">
@@ -323,7 +331,7 @@ export default function AboutUsPage() {
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gray-100">
               <Image
                 src="/images/machinery/machine-1.jpeg"
-                alt="Shade net manufacturing at Maruti Agro Net Industries"
+                alt="HDPE shade net production machinery at Maruti Agro Net Industries"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover transition-transform duration-700 hover:scale-105"
@@ -350,20 +358,28 @@ export default function AboutUsPage() {
             </h2>
 
             <p className="mt-6 text-base leading-8 text-gray-600">
-              We understand the importance of product quality and
-              customer requirements in shade net manufacturing.
-              Our focus is on offering shade net options that meet
-              the specifications discussed with our customers.
+              Product quality begins with the materials and
+              manufacturing processes used to produce it. At
+              Maruti Agro Net Industries, we use 100% virgin HDPE
+              raw material across all our products and focus on
+              manufacturing shade nets according to customer
+              requirements.
             </p>
 
             <p className="mt-4 text-base leading-8 text-gray-600">
-              Our shade nets are available in 35%, 50%, 75% and
-              90% shade densities, with Green, Beige, Black, White
-              and custom colour options.
+              Our Tape x Tape shade nets are available in {" "} 
+              <Link
+                href="/products/shade-density"
+                className="font-medium text-green-700 hover:underline"
+              >
+                35%, 50%, 75% and 90% shade densities.
+              </Link> Customers can choose
+              from green, beige, black and white, with custom
+              colour options also available.
             </p>
 
             <Link
-              href="/contact-us"
+              href="/contact-us#contact-form"
               className="group mt-7 inline-flex items-center gap-3 font-bold text-green-700 transition-colors hover:text-green-900"
             >
               Discuss Your Requirements
@@ -394,9 +410,10 @@ export default function AboutUsPage() {
               </h2>
 
               <p className="mt-4 leading-7 text-white/75">
-                Explore our company brochure for product details,
-                technical specifications, manufacturing information
-                and the different applications of our shade nets.
+                Learn more about Maruti Agro Net Industries, our
+                manufacturing capabilities, HDPE shade net products,
+                available shade densities and colour options in our
+                company brochure.
               </p>
 
             </div>
@@ -455,15 +472,14 @@ export default function AboutUsPage() {
                 </h3>
 
                 <p className="mt-5 text-lg font-semibold leading-8 text-green-800">
-                  To become a trusted and recognized name in the
-                  shade net manufacturing industry.
+                  To become a trusted HDPE shade net manufacturer through quality-focused production and lasting customer relationships.
                 </p>
 
                 <p className="mt-5 leading-8 text-gray-600">
-                  We aim to grow through reliable manufacturing,
-                  consistent product quality and customer-focused
-                  solutions while building strong relationships
-                  and expanding our market presence.
+                  We aim to strengthen our manufacturing capabilities,
+                  expand our product range and build lasting relationships
+                  with customers and business partners in the shade net
+                  industry.
                 </p>
 
               </div>
@@ -483,14 +499,14 @@ export default function AboutUsPage() {
                 </h3>
 
                 <p className="mt-5 text-lg font-semibold leading-8 text-green-800">
-                  To manufacture dependable shade net solutions
-                  that meet the diverse requirements of our customers.
+                  To manufacture quality HDPE shade nets using 100% virgin HDPE raw material and meet diverse customer requirements.
                 </p>
 
                 <p className="mt-5 leading-8 text-gray-600">
-                  We are committed to responsible manufacturing,
-                  consistent quality, customer satisfaction and
-                  continuous improvement in our capabilities.
+                  We focus on Tape x Tape manufacturing, a range of shade
+                  density options and customer-oriented product solutions
+                  while continuously developing our manufacturing
+                  capabilities.
                 </p>
 
               </div>
@@ -638,18 +654,19 @@ export default function AboutUsPage() {
               </span>
 
               <h2 className="mt-4 text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
-                Let's Build a Stronger Business Relationship
+                Looking for HDPE Shade Net Manufacturing Solutions?
               </h2>
 
               <p className="mt-5 leading-8 text-white/80">
-                Get in touch with Maruti Agro Net Industries
-                to discuss your business requirements.
+                Connect with Maruti Agro Net Industries to discuss
+                Tape x Tape HDPE shade nets, available shade densities,
+                colour options and your manufacturing requirements.
               </p>
 
             </div>
 
             <Link
-              href="/contact-us"
+              href="/contact-us#contact-form"
               className="group inline-flex shrink-0 items-center gap-3 rounded-lg bg-white px-7 py-4 text-sm font-bold text-green-800 transition-all duration-300 hover:-translate-y-1 hover:bg-green-50 hover:shadow-xl"
             >
               Contact Us

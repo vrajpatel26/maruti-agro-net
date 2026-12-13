@@ -11,10 +11,45 @@ import {
 } from "lucide-react";
 import { products } from "@/data/products";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import type { Metadata } from "next";
 
 type Props = {
     params: Promise<{ slug: string }>;
 };
+
+
+export async function generateMetadata({
+    params,
+}: Props): Promise<Metadata> {
+    const { slug } = await params;
+
+    const product = products.find((item) => item.slug === slug);
+
+    if (!product) {
+        return {
+            title: "Product Not Found",
+        };
+    }
+
+    return {
+        title: `${product.name} Manufacturer in Gujarat`,
+        description: product.description,
+        alternates: {
+            canonical: `/products/${product.slug}`,
+        },
+        openGraph: {
+            title: `${product.name} | Maruti Agro Net Industries`,
+            description: product.description,
+            type: "website",
+            images: [
+                {
+                    url: product.image,
+                    alt: product.name,
+                },
+            ],
+        },
+    };
+}
 
 export function generateStaticParams() {
     return products.map((product) => ({
@@ -104,7 +139,7 @@ async function ProductDetailContent({ params }: Props) {
                         <div className="relative aspect-[5/4] overflow-hidden rounded-3xl shadow-xl">
                             <Image
                                 src={product.image}
-                                alt={product.name}
+                                alt={`${product.name} manufactured by Maruti Agro Net Industries in Gujarat`}
                                 fill
                                 priority
                                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -129,13 +164,15 @@ async function ProductDetailContent({ params }: Props) {
 
                     <ScrollReveal delay={100}>
                         <h2 className="mt-3 text-3xl font-bold text-[#263A2A]">
-                            Designed for versatile applications
+                            About {product.name}
                         </h2>
                     </ScrollReveal>
 
                     <ScrollReveal delay={200}>
                         <p className="mt-5 leading-8 text-gray-600">
-                            {product.description}
+                            Explore the key features, applications and specifications
+                            of our {product.name.toLowerCase()}, manufactured by
+                            Maruti Agro Net Industries.
                         </p>
                     </ScrollReveal>
                 </div>
@@ -183,7 +220,7 @@ async function ProductDetailContent({ params }: Props) {
 
                     <ScrollReveal delay={100}>
                         <h2 className="mt-3 text-3xl font-bold text-[#263A2A] sm:text-4xl">
-                            Applications
+                            Applications of {product.name}
                         </h2>
                     </ScrollReveal>
 
@@ -220,7 +257,7 @@ async function ProductDetailContent({ params }: Props) {
 
                 <ScrollReveal delay={100}>
                     <h2 className="mt-3 text-3xl font-bold text-[#263A2A]">
-                        General Specifications
+                        {product.name} – Technical Specifications
                     </h2>
                 </ScrollReveal>
 
@@ -252,20 +289,21 @@ async function ProductDetailContent({ params }: Props) {
 
                         <ScrollReveal>
                             <h2 className="text-3xl font-bold text-white sm:text-4xl">
-                                Looking for the Right Netting Solution?
+                                Interested in Our {product.name}?
                             </h2>
                         </ScrollReveal>
 
                         <ScrollReveal delay={100}>
                             <p className="mx-auto mt-4 max-w-2xl leading-7 text-white/80">
-                                Contact our team to discuss your requirements and explore
-                                suitable product options.
+                                Contact Maruti Agro Net Industries to enquire about
+                                {` ${product.name.toLowerCase()} `}
+                                and discuss your product requirements.
                             </p>
                         </ScrollReveal>
 
                         <ScrollReveal delay={200}>
                             <Link
-                                href="/contact-us"
+                                href="/contact-us#contact-form"
                                 className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-7 py-4 text-sm font-bold text-[#286C35] transition-all hover:-translate-y-1 hover:bg-[#F1F7EF]"
                             >
                                 Contact Us

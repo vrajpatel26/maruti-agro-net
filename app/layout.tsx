@@ -63,6 +63,24 @@ export const metadata: Metadata = {
   },
 };
 
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Maruti Agro Net Industries",
+  url: "https://www.marutiagronet.com",
+  logo: "https://www.marutiagronet.com/images/final-logo.png",
+  description:
+    "Maruti Agro Net Industries manufactures Tape x Tape HDPE shade nets and agricultural netting solutions in Gujarat, India.",
+  foundingDate: "2022",
+  address: {
+    "@type": "PostalAddress",
+    addressRegion: "Gujarat",
+    addressCountry: "IN",
+  },
+};
+
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const isComingSoon = process.env.SITE_MODE === "coming-soon";
 
@@ -72,6 +90,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationSchema),
+          }}
+        />
+        
         {!isComingSoon && <Header />}
 
         {children}

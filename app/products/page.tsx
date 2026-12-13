@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -8,6 +7,24 @@ import {
 } from "lucide-react";
 import { products } from "@/data/products";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import type { Metadata } from "next";
+
+
+export const metadata: Metadata = {
+    title: "HDPE Shade Nets & Agricultural Netting Products",
+    description:
+        "Explore HDPE shade nets and agricultural netting products from Maruti Agro Net Industries, a manufacturer in Gujarat, India. Discover shade densities, product options and colours.",
+    alternates: {
+        canonical: "/products",
+    },
+    openGraph: {
+        title: "HDPE Shade Nets & Agricultural Netting Products | Maruti Agro Net Industries",
+        description:
+            "Explore shade net products manufactured by Maruti Agro Net Industries in Gujarat, India, with multiple shade densities and colour options.",
+        type: "website",
+    },
+};
+
 
 const shadeOptions = [
     {
@@ -70,19 +87,19 @@ export default function ProductsPage() {
 
                         <ScrollReveal delay={100}>
                             <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl lg:text-6xl">
-                                Netting Solutions
+                                HDPE Shade Nets
                                 <span className="mt-2 block text-[#A7D9A9]">
-                                    For Every Need.
+                                    & Agricultural Netting Solutions
                                 </span>
                             </h1>
                         </ScrollReveal>
 
                         <ScrollReveal delay={200}>
                             <p className="mt-6 max-w-2xl text-base leading-8 text-white/80 sm:text-lg">
-                                Discover a range of netting solutions for agricultural,
-                                greenhouse, industrial and outdoor applications.
-                                Explore our product categories and find a suitable
-                                solution for your requirements.
+                                Discover HDPE shade nets manufactured by Maruti Agro Net
+                                Industries in Gujarat, India. Explore our Tape x Tape
+                                shade nets, multiple shade densities and agricultural
+                                netting solutions for different applications.
                             </p>
                         </ScrollReveal>
 
@@ -118,9 +135,10 @@ export default function ProductsPage() {
 
                     <ScrollReveal delay={200}>
                         <p className="mt-5 text-base leading-8 text-gray-600">
-                            Explore our range of netting solutions designed for
-                            different environments and applications. Select a
-                            category to learn more about its features and uses.
+                            Explore our range of HDPE shade nets and agricultural
+                            netting products. Each product category offers different
+                            features and applications to help you find a suitable
+                            netting solution for your requirements.
                         </p>
                     </ScrollReveal>
 
@@ -209,8 +227,11 @@ export default function ProductsPage() {
 
                         <ScrollReveal delay={200}>
                             <p className="mt-5 leading-8 text-gray-600">
-                                Our shade net range includes multiple shade density
-                                options to suit different coverage requirements.
+                                Our Tape x Tape HDPE shade nets are available in 35%,
+                                50%, 75% and 90% shade densities. Manufactured using
+                                100% virgin HDPE raw material, these options provide
+                                different levels of shade coverage for agricultural
+                                and other applications.
                             </p>
                         </ScrollReveal>
 
@@ -238,7 +259,7 @@ export default function ProductsPage() {
                                         <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#F1F5EF]">
                                             <Image
                                                 src={option.image}
-                                                alt={`${option.percentage} shade net`}
+                                                alt={`${option.percentage} HDPE shade net by Maruti Agro Net Industries`}
                                                 fill
                                                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                                                 className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -295,16 +316,18 @@ export default function ProductsPage() {
 
                         <ScrollReveal delay={200}>
                             <p className="mt-5 leading-8 text-gray-600">
-                                Choose from our standard shade net colours or discuss
-                                custom colour requirements with our team.
+                                Our HDPE shade nets are available in four standard
+                                colours: green, beige, black and white. Custom colour
+                                options are also available to meet specific product
+                                and project requirements.
                             </p>
                         </ScrollReveal>
 
                         <div className="mt-8 space-y-4">
                             {[
-                                "Multiple standard colour options",
-                                "Custom colour availability",
-                                "Different shade density choices",
+                                "Green, beige, black and white shade nets",
+                                "Custom colour options available",
+                                "Available in 35%, 50%, 75% and 90% shade densities",
                             ].map((item, index) => (
                                 <ScrollReveal key={item} delay={index * 100}>
                                     <div className="flex items-center gap-3">
@@ -378,8 +401,9 @@ export default function ProductsPage() {
 
                     <ScrollReveal delay={200}>
                         <p className="mx-auto mt-5 max-w-2xl leading-8 text-white/80">
-                            Get in touch with Maruti Agro Net Industries to discuss
-                            your requirements and explore suitable product options.
+                            Contact Maruti Agro Net Industries to enquire about
+                            our HDPE shade nets, available shade densities,
+                            colour options and agricultural netting products.
                         </p>
                     </ScrollReveal>
 

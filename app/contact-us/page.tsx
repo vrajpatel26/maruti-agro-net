@@ -71,7 +71,7 @@ const contactPageSchema = {
   description:
     "Contact Maruti Agro Net Industries in Kadi, Gujarat, for HDPE shade nets, agricultural netting solutions and business enquiries.",
   mainEntity: {
-    "@type": "Organization",
+    "@type": "LocalBusiness",
     name: "Maruti Agro Net Industries",
     url: "https://www.marutiagronet.com",
     telephone: ["+91 9898146133", "+91 9104146133"],

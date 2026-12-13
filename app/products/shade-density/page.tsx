@@ -8,6 +8,22 @@ import {
 } from "lucide-react";
 import { shadeDensities } from "@/data/shadeDensities";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "HDPE Shade Nets – 35%, 50%, 75% and 90% Shade Density",
+  description:
+    "Explore 35%, 50%, 75% and 90% HDPE shade nets manufactured by Maruti Agro Net Industries in Gujarat, India. Made using 100% virgin HDPE raw material with Tape x Tape manufacturing.",
+  alternates: {
+    canonical: "/products/shade-density",
+  },
+  openGraph: {
+    title: "HDPE Shade Nets – Multiple Shade Density Options",
+    description:
+      "Explore HDPE shade nets in 35%, 50%, 75% and 90% shade densities from Maruti Agro Net Industries.",
+    type: "website",
+  },
+};
 
 export default function ShadeDensityPage() {
   return (
@@ -58,10 +74,11 @@ export default function ShadeDensityPage() {
 
             <ScrollReveal delay={300}>
               <p className="mt-6 max-w-2xl text-base leading-8 text-white/80 sm:text-lg">
-                Explore our Tape x Tape shade net range, available
-                in 35%, 50%, 75% and 90% shade densities.
-                Choose a suitable option for your agricultural,
-                nursery and outdoor shading requirements.
+                Explore our range of Tape x Tape HDPE shade nets,
+                manufactured using 100% virgin HDPE raw material and
+                available in 35%, 50%, 75% and 90% shade densities.
+                Choose a suitable option for agricultural, nursery
+                and outdoor shading requirements.
               </p>
             </ScrollReveal>
 
@@ -178,11 +195,11 @@ export default function ShadeDensityPage() {
                 </h2>
 
                 <p className="mt-5 leading-8 text-gray-600">
-                  At Maruti Agro Net Industries, we manufacture
-                  Tape x Tape shade nets in multiple density
-                  options to meet different customer requirements.
-                  Our range includes green, beige, black and white,
-                  with custom colour options available.
+                  At Maruti Agro Net Industries, we manufacture Tape x Tape
+                  HDPE shade nets using 100% virgin HDPE raw material across
+                  all our products. Our range is available in 35%, 50%, 75%
+                  and 90% shade densities, with green, beige, black and white
+                  colour options, along with custom colours.
                 </p>
 
                 <Link
@@ -204,11 +221,11 @@ export default function ShadeDensityPage() {
 
                 <div className="mt-7 space-y-5">
                   {[
-                    "Four shade density options",
+                    "100% virgin HDPE raw material across all products",
+                    "Four shade density options: 35%, 50%, 75% and 90%",
                     "Tape x Tape manufacturing",
-                    "Multiple standard colour options",
+                    "Green, beige, black and white colour options",
                     "Custom colour availability",
-                    "Suitable for varied agricultural and outdoor applications",
                   ].map((feature) => (
                     <div key={feature} className="flex items-start gap-3">
                       <CheckCircle2

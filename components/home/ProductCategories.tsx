@@ -10,28 +10,32 @@ const products = [
     {
         percentage: "35%",
         title: "35% Shade Net",
-        description: "Available in 35% shade density for varied customer requirements.",
+        description:
+            "100% virgin HDPE Tape x Tape shade net manufactured with 35% shade density for various agricultural and outdoor applications.",
         image: "/images/products/shade-net-35.jpeg",
         href: "/products/shade-density/35-shade-net",
     },
     {
         percentage: "50%",
         title: "50% Shade Net",
-        description: "Manufactured with 50% shade density and multiple colour options.",
+        description:
+            "Made from 100% virgin HDPE material, this Tape x Tape shade net offers 50% shade density for different customer requirements.",
         image: "/images/products/shade-net-50.jpeg",
         href: "/products/shade-density/50-shade-net",
     },
     {
         percentage: "75%",
         title: "75% Shade Net",
-        description: "A 75% shade density option for different customer requirements.",
+        description:
+            "Explore our 75% shade density HDPE shade net, manufactured using 100% virgin HDPE raw material.",
         image: "/images/products/shade-net-75.jpeg",
         href: "/products/shade-density/75-shade-net",
     },
     {
         percentage: "90%",
         title: "90% Shade Net",
-        description: "Available in 90% shade density and multiple colour options.",
+        description:
+            "Our 90% shade density Tape x Tape shade net is manufactured using 100% virgin HDPE material.",
         image: "/images/products/shade-net-90.jpeg",
         href: "/products/shade-density/90-shade-net",
     },
@@ -88,15 +92,16 @@ export default function ProductCategories() {
                     </span>
 
                     <h2 className="mt-5 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl">
-                        Shade Nets for
+                        Explore Our HDPE
                         <span className="block text-green-700">
-                            Different Requirements
+                            Shade Net Collection
                         </span>
                     </h2>
 
                     <p className="mt-5 text-base leading-8 text-gray-600">
-                        Explore our range of Tape x Tape shade nets, available in
-                        four different shade densities and multiple colour options.
+                        Explore our range of 100% virgin HDPE Tape x Tape shade nets,
+                        available in 35%, 50%, 75% and 90% shade densities with
+                        multiple colour options for different applications.
                     </p>
                 </div>
 
@@ -116,7 +121,7 @@ export default function ProductCategories() {
                             <div className="relative aspect-[4/3] overflow-hidden bg-gray-100">
                                 <Image
                                     src={product.image}
-                                    alt={`${product.title} - Maruti Agro Net Industries`}
+                                    alt={`${product.percentage} shade density 100% virgin HDPE shade net by Maruti Agro Net Industries`}
                                     fill
                                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
@@ -168,8 +173,9 @@ export default function ProductCategories() {
                             </h3>
 
                             <p className="mt-3 max-w-xl text-sm leading-7 text-gray-600">
-                                All four shade densities are available in our standard
-                                colour options, with custom colours also available.
+                                Our 100% virgin HDPE shade nets are available in green,
+                                beige, black and white, with custom colour options also
+                                available on request.
                             </p>
                         </div>
 

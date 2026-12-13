@@ -28,27 +28,21 @@ export default function Hero() {
       <div className="absolute inset-0 -z-10 bg-[#0B2A19]/15" />
 
       {/* Hero content */}
-     <div className="mx-auto w-full max-w-[1440px] px-6 py-12 sm:px-10 sm:py-14 lg:px-16 lg:py-16">
+      <div className="mx-auto w-full max-w-[1440px] px-6 py-12 sm:px-10 sm:py-14 lg:px-16 lg:py-16">
         <div className="max-w-3xl">
 
-          {/* <div className="hero-reveal mb-7 inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-4 py-2 backdrop-blur-md">
-            <span className="h-2 w-2 rounded-full bg-green-400 shadow-[0_0_12px_#4ade80]" />
-            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-white/90 sm:text-sm">
-              Maruti Agro Net Industries
-            </span>
-          </div> */}
-
           <h1 className="hero-reveal hero-delay-1 text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-6xl">
-            Stronger Shade Nets.
+            Quality Shade Nets.
             <span className="mt-2 block text-green-400">
-              Smarter Netting Solutions
+              Trusted Agricultural Netting Solutions
             </span>
           </h1>
 
           <p className="hero-reveal hero-delay-2 mt-7 max-w-2xl text-base leading-8 text-white/85 sm:text-lg">
-            Explore shade net solutions for modern agriculture,
-            greenhouses and a wide range of practical applications.
-            Find the right solution for your requirements.
+            Maruti Agro Net Industries is a shade net manufacturer in
+            Gujarat, India, offering HDPE shade nets and agricultural
+            netting solutions for farming, greenhouses, parking areas
+            and various other applications.
           </p>
 
           <div className="hero-reveal hero-delay-3 mt-10 flex flex-col gap-4 sm:flex-row">

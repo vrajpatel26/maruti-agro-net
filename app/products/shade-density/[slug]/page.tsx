@@ -11,6 +11,7 @@ import {
 import { Suspense } from "react";
 import { shadeDensities } from "@/data/shadeDensities";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import type { Metadata } from "next";
 
 type Props = {
     params: Promise<{ slug: string }>;
@@ -21,6 +22,35 @@ export function generateStaticParams() {
         slug: density.slug,
     }));
 }
+
+export async function generateMetadata({
+  params,
+}: Props): Promise<Metadata> {
+  const { slug } = await params;
+
+  const density = shadeDensities.find((item) => item.slug === slug);
+
+  if (!density) {
+    return {
+      title: "Shade Net Not Found",
+    };
+  }
+
+  return {
+    title: `${density.percentage} Shade Net Manufacturer in Gujarat`,
+    description: `${density.subtitle}. Maruti Agro Net Industries manufactures ${density.percentage} shade nets using 100% virgin HDPE raw material with Tape x Tape manufacturing.`,
+    alternates: {
+      canonical: `/products/shade-density/${density.slug}`,
+    },
+    openGraph: {
+      title: `${density.percentage} Shade Net | Maruti Agro Net Industries`,
+      description: density.subtitle,
+      type: "website",
+    },
+  };
+}
+
+
 export default function ShadeDensityDetailPage({ params }: Props) {
     return (
         <Suspense
@@ -125,7 +155,7 @@ async function ShadeDensityDetailContent({ params }: Props) {
                         <div className="relative aspect-[5/4] overflow-hidden rounded-3xl shadow-xl">
                             <Image
                                 src={density.image}
-                                alt={`${density.name} by Maruti Agro Net Industries`}
+                                alt={`${density.percentage} HDPE shade net manufactured by Maruti Agro Net Industries in Gujarat`}
                                 fill
                                 priority
                                 sizes="(max-width: 1024px) 100vw, 50vw"

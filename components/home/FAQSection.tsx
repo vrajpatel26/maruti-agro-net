@@ -11,6 +11,10 @@ const faqs = [
             "We manufacture a range of netting solutions, including HDPE Nets, Poly House & Greenhouse Nets, Shade & Agriculture Nets, Safety Nets and Parking Shade Nets.",
     },
     {
+        question: "Are your products manufactured using 100% virgin HDPE?",
+        answer: "Yes. All products manufactured by Maruti Agro Net Industries use 100% virgin HDPE raw material.",
+    },
+    {
         question: "What shade percentages are available?",
         answer:
             "Our shade nets are available in 35%, 50%, 75% and 90% shade densities to suit different farming, gardening and outdoor shading requirements.",

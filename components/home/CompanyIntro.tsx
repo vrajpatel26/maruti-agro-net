@@ -45,9 +45,10 @@ const companyStats = [
 ];
 
 const features = [
-  "Tape x Tape shade net manufacturing",
-  "Multiple shade net colour options",
-  "Production machinery and manufacturing capabilities",
+  "Tape x Tape HDPE shade net manufacturing",
+  "100% virgin HDPE raw material across all products",
+  "Multiple shade net colours and options",
+  "Dedicated machinery for shade net production",
 ];
 
 const colours = [
@@ -136,25 +137,25 @@ export default function CompanyIntro() {
 
 
   useEffect(() => {
-  const element = statsRef.current;
-  if (!element) return;
+    const element = statsRef.current;
+    if (!element) return;
 
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) {
-        setIsStatsVisible(true);
-        observer.disconnect();
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsStatsVisible(true);
+          observer.disconnect();
+        }
+      },
+      {
+        threshold: 0.3,
       }
-    },
-    {
-      threshold: 0.3,
-    }
-  );
+    );
 
-  observer.observe(element);
+    observer.observe(element);
 
-  return () => observer.disconnect();
-}, []);
+    return () => observer.disconnect();
+  }, []);
 
 
   return (
@@ -170,8 +171,8 @@ export default function CompanyIntro() {
           {/* Factory Image */}
           <div
             className={`relative isolate transition-all duration-1000 ${isVisible
-                ? "translate-x-0 opacity-100"
-                : "-translate-x-10 opacity-0"
+              ? "translate-x-0 opacity-100"
+              : "-translate-x-10 opacity-0"
               }`}
           >
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gray-100 shadow-lg">
@@ -200,8 +201,8 @@ export default function CompanyIntro() {
           {/* Company Content */}
           <div
             className={`transition-all delay-200 duration-1000 ${isVisible
-                ? "translate-y-0 opacity-100"
-                : "translate-y-10 opacity-0"
+              ? "translate-y-0 opacity-100"
+              : "translate-y-10 opacity-0"
               }`}
           >
             <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-green-700 sm:text-sm">
@@ -210,17 +211,18 @@ export default function CompanyIntro() {
             </span>
 
             <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-gray-900 sm:text-4xl lg:text-[2.65rem] xl:text-5xl">
-              Building Better Shade
+              Manufacturing Quality
               <span className="block text-green-700">
-                Solutions Since 2022
+                Shade Nets Since 2022
               </span>
             </h2>
 
             <p className="mt-5 text-sm leading-7 text-gray-600 sm:text-base sm:leading-8">
-              Founded in 2022, Maruti Agro Net Industries manufactures
-              Tape x Tape shade nets for agricultural and other applications.
-              We focus on delivering shade net solutions that meet the
-              varied requirements of our customers.
+              Founded in 2022, Maruti Agro Net Industries is a shade net
+              manufacturer in Gujarat, India, specialising in Tape x Tape
+              HDPE shade nets for agricultural and other applications.
+              We provide netting solutions for farming, greenhouses and
+              various practical requirements.
             </p>
 
             {/* Features */}
@@ -272,10 +274,10 @@ export default function CompanyIntro() {
 
         {/* Company Statistics */}
         <div
-        ref={statsRef}
+          ref={statsRef}
           className={`mt-16 grid grid-cols-2 gap-3 transition-all delay-300 duration-1000 sm:mt-20 sm:grid-cols-4 sm:gap-5 lg:mt-20 ${isVisible
-              ? "translate-y-0 opacity-100"
-              : "translate-y-10 opacity-0"
+            ? "translate-y-0 opacity-100"
+            : "translate-y-10 opacity-0"
             }`}
         >
           {companyStats.map((stat) => {

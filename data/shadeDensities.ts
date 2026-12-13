@@ -27,7 +27,7 @@ export const shadeDensities: ShadeDensity[] = [
     image: "/images/products/shade-net-35.jpeg",
 
     features: [
-      "HDPE netting material",
+      "Made from 100% virgin HDPE raw material",
       "Tape x Tape manufacturing",
       "Light shade coverage",
       "Available in multiple colour options",
@@ -43,7 +43,7 @@ export const shadeDensities: ShadeDensity[] = [
 
     specifications: [
       { label: "Shade Density", value: "35%" },
-      { label: "Material", value: "HDPE" },
+      { label: "Material", value: "100% Virgin HDPE" },
       { label: "Manufacturing", value: "Tape x Tape" },
       { label: "Colours", value: "Green, Beige, Black and White" },
       { label: "Customization", value: "Custom colour options available" },
@@ -61,7 +61,7 @@ export const shadeDensities: ShadeDensity[] = [
     image: "/images/products/shade-net-50.jpeg",
 
     features: [
-      "HDPE netting material",
+      "Made from 100% virgin HDPE raw material",
       "Tape x Tape manufacturing",
       "Moderate shade coverage",
       "Available in multiple colour options",
@@ -77,7 +77,7 @@ export const shadeDensities: ShadeDensity[] = [
 
     specifications: [
       { label: "Shade Density", value: "50%" },
-      { label: "Material", value: "HDPE" },
+      { label: "Material", value: "100% Virgin HDPE" },
       { label: "Manufacturing", value: "Tape x Tape" },
       { label: "Colours", value: "Green, Beige, Black and White" },
       { label: "Customization", value: "Custom colour options available" },
@@ -95,7 +95,7 @@ export const shadeDensities: ShadeDensity[] = [
     image: "/images/products/shade-net-75.jpeg",
 
     features: [
-      "HDPE netting material",
+      "Made from 100% virgin HDPE raw material",
       "Tape x Tape manufacturing",
       "High shade coverage",
       "Available in multiple colour options",
@@ -111,7 +111,7 @@ export const shadeDensities: ShadeDensity[] = [
 
     specifications: [
       { label: "Shade Density", value: "75%" },
-      { label: "Material", value: "HDPE" },
+      { label: "Material", value: "100% Virgin HDPE" },
       { label: "Manufacturing", value: "Tape x Tape" },
       { label: "Colours", value: "Green, Beige, Black and White" },
       { label: "Customization", value: "Custom colour options available" },
@@ -129,7 +129,7 @@ export const shadeDensities: ShadeDensity[] = [
     image: "/images/products/shade-net-90.jpeg",
 
     features: [
-      "HDPE netting material",
+      "Made from 100% virgin HDPE raw material",
       "Tape x Tape manufacturing",
       "Very high shade coverage",
       "Available in multiple colour options",
@@ -145,7 +145,7 @@ export const shadeDensities: ShadeDensity[] = [
 
     specifications: [
       { label: "Shade Density", value: "90%" },
-      { label: "Material", value: "HDPE" },
+      { label: "Material", value: "100% Virgin HDPE" },
       { label: "Manufacturing", value: "Tape x Tape" },
       { label: "Colours", value: "Green, Beige, Black and White" },
       { label: "Customization", value: "Custom colour options available" },

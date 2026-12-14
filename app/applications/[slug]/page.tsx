@@ -1,5 +1,6 @@
 
 import Image from "next/image";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -16,6 +17,45 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 type Props = {
   params: Promise<{ slug: string }>;
 };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+
+  const application = applications.find(
+    (item) => item.slug === slug
+  );
+
+  if (!application) {
+    notFound();
+  }
+
+  const description =
+    application.shortDescription.length > 160
+      ? `${application.shortDescription.slice(0, 157).trimEnd()}...`
+      : application.shortDescription;
+
+  const canonicalUrl = `https://www.marutiagronet.com/applications/${application.slug}`;
+
+  return {
+    title: `${application.title} | Maruti Agro Net Industries`,
+    description,
+    alternates: {
+      canonical: `/applications/${application.slug}`,
+    },
+    openGraph: {
+      title: `${application.title} | Maruti Agro Net Industries`,
+      description,
+      url: canonicalUrl,
+      siteName: "Maruti Agro Net Industries",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${application.title} | Maruti Agro Net Industries`,
+      description,
+    },
+  };
+}
 
 export function generateStaticParams() {
   return applications.map((application) => ({

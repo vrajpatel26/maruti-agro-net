@@ -88,8 +88,58 @@ async function ApplicationDetailContent({ params }: Props) {
 
   if (!application) notFound();
 
+  const applicationUrl = `https://www.marutiagronet.com/applications/${application.slug}`;
+
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": `${application.title} | Maruti Agro Net Industries`,
+        "description": application.shortDescription,
+        "url": applicationUrl,
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Maruti Agro Net Industries",
+          "url": "https://www.marutiagronet.com",
+        },
+        "breadcrumb": {
+          "@id": `${applicationUrl}#breadcrumb`,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${applicationUrl}#breadcrumb`,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.marutiagronet.com",
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Applications",
+            "item": "https://www.marutiagronet.com/applications",
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": application.title,
+            "item": applicationUrl,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <main className="bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
  
       {/* APPLICATION HERO */}
       <section className="overflow-hidden bg-[#F5F8F4]">

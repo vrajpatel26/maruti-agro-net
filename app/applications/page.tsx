@@ -4,16 +4,62 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { applications } from "@/data/applications";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Shade Net Applications | Maruti Agro Net Industries",
+  description:
+    "Explore shade net applications for agriculture, greenhouses, nurseries, parking areas, construction sites and outdoor spaces. Discover solutions from Maruti Agro Net Industries, Gujarat.",
+  alternates: {
+    canonical: "/applications",
+  },
+  openGraph: {
+    title: "Shade Net Applications | Maruti Agro Net Industries",
+    description:
+      "Discover how shade nets can be used in agriculture, greenhouses, parking areas, construction and other applications.",
+    url: "/applications",
+    siteName: "Maruti Agro Net Industries",
+    type: "website",
+  },
+};
 
 export default function ApplicationsPage() {
+
+  const applicationsSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Shade Net Applications",
+    description:
+      "Explore shade net applications for agriculture, greenhouses, nurseries, parking areas, construction sites and outdoor spaces.",
+    url: "https://www.marutiagronet.com/applications",
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: applications.map((application, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: application.title,
+        url: `https://www.marutiagronet.com/applications/${application.slug}`,
+      })),
+    },
+  };
+
   return (
     <main className="overflow-hidden bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(applicationsSchema),
+        }}
+      />
+      
       {/* HERO SECTION */}
-      <section className="relative isolate overflow-hidden bg-[#173D25]">
+      <section
+
+        className="relative isolate overflow-hidden bg-[#173D25]">
         <div className="absolute inset-0 -z-20">
           <Image
             src="/images/hero-farm.png"
-            alt="Shade net applications"
+            alt="Shade net applications for agriculture and outdoor spaces"
             fill
             priority
             sizes="100vw"
@@ -28,7 +74,7 @@ export default function ApplicationsPage() {
             <ScrollReveal>
               <span className="inline-flex items-center gap-3 text-sm font-bold uppercase tracking-[0.2em] text-[#A7D9A9]">
                 <span className="h-[2px] w-8 bg-[#A7D9A9]" />
-                Our Application
+                Our Applications
               </span>
             </ScrollReveal>
 
@@ -43,9 +89,9 @@ export default function ApplicationsPage() {
 
             <ScrollReveal delay={200}>
               <p className="mt-6 max-w-2xl text-base leading-8 text-white/80 sm:text-lg">
-                Discover how Maruti Agro Net shade nets can be used across
-                agriculture, greenhouses, parking spaces, construction and
-                various outdoor environments.
+                Discover shade net applications for agriculture, greenhouses, nurseries,
+                parking areas, construction sites and outdoor spaces. Explore how
+                Maruti Agro Net Industries' HDPE shade nets serve different practical needs.
               </p>
             </ScrollReveal>
 
@@ -105,7 +151,7 @@ export default function ApplicationsPage() {
                 <div className="relative aspect-[5/3] overflow-hidden bg-[#F1F5EF]">
                   <Image
                     src={application.image}
-                    alt={application.title}
+                    alt={`${application.title} shade net application`}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-110"

@@ -24,30 +24,30 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({
-  params,
+    params,
 }: Props): Promise<Metadata> {
-  const { slug } = await params;
+    const { slug } = await params;
 
-  const density = shadeDensities.find((item) => item.slug === slug);
+    const density = shadeDensities.find((item) => item.slug === slug);
 
-  if (!density) {
+    if (!density) {
+        return {
+            title: "Shade Net Not Found",
+        };
+    }
+
     return {
-      title: "Shade Net Not Found",
+        title: `${density.percentage} Shade Net Manufacturer in Gujarat`,
+        description: `${density.subtitle}. Maruti Agro Net Industries manufactures ${density.percentage} shade nets using 100% virgin HDPE raw material with Tape x Tape manufacturing.`,
+        alternates: {
+            canonical: `/products/shade-density/${density.slug}`,
+        },
+        openGraph: {
+            title: `${density.percentage} Shade Net | Maruti Agro Net Industries`,
+            description: density.subtitle,
+            type: "website",
+        },
     };
-  }
-
-  return {
-    title: `${density.percentage} Shade Net Manufacturer in Gujarat`,
-    description: `${density.subtitle}. Maruti Agro Net Industries manufactures ${density.percentage} shade nets using 100% virgin HDPE raw material with Tape x Tape manufacturing.`,
-    alternates: {
-      canonical: `/products/shade-density/${density.slug}`,
-    },
-    openGraph: {
-      title: `${density.percentage} Shade Net | Maruti Agro Net Industries`,
-      description: density.subtitle,
-      type: "website",
-    },
-  };
 }
 
 
@@ -158,6 +158,7 @@ async function ShadeDensityDetailContent({ params }: Props) {
                                 alt={`${density.percentage} HDPE shade net manufactured by Maruti Agro Net Industries in Gujarat`}
                                 fill
                                 priority
+                                quality={75}
                                 sizes="(max-width: 1024px) 100vw, 50vw"
                                 className="object-cover transition-transform duration-700 hover:scale-105"
                             />

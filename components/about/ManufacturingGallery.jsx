@@ -37,15 +37,15 @@ export default function ManufacturingGallery() {
         {machineImages.map((machine, index) => (
           <div
             key={machine.src}
-            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-              activeIndex === index ? "z-10 opacity-100" : "z-0 opacity-0"
-            }`}
+            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${activeIndex === index ? "z-10 opacity-100" : "z-0 opacity-0"
+              }`}
           >
             <Image
               src={machine.src}
               alt={machine.alt}
               fill
               priority={index === 0}
+              quality={75}
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
@@ -60,11 +60,10 @@ export default function ManufacturingGallery() {
             type="button"
             aria-label={`Show machine image ${index + 1}`}
             onClick={() => setActiveIndex(index)}
-            className={`h-2 rounded-full transition-all duration-300 ${
-              activeIndex === index
+            className={`h-2 rounded-full transition-all duration-300 ${activeIndex === index
                 ? "w-7 bg-white"
                 : "w-2 bg-white/60 hover:bg-white"
-            }`}
+              }`}
           />
         ))}
       </div>

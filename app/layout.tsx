@@ -33,12 +33,6 @@ export const metadata: Metadata = {
 
   applicationName: "Maruti Agro Net Industries",
 
-  icons: {
-    icon: "/images/final-logo.png",
-    shortcut: "/images/final-logo.png",
-    apple: "/images/final-logo.png",
-  },
-
   openGraph: {
     type: "website",
     locale: "en_IN",

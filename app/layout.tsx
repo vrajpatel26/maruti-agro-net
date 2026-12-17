@@ -74,6 +74,14 @@ const organizationSchema = {
   },
 };
 
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Maruti Agro Net Industries",
+  alternateName: "Maruti Agro Net",
+  url: "https://www.marutiagronet.com/",
+};
+
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const isComingSoon = process.env.SITE_MODE === "coming-soon";
@@ -91,7 +99,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: JSON.stringify(organizationSchema),
           }}
         />
-        
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(websiteSchema),
+          }}
+        />
+
         {!isComingSoon && <Header />}
 
         {children}

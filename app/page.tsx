@@ -5,7 +5,7 @@ import CompanyIntro from "@/components/home/CompanyIntro";
 import FAQSection from "@/components/home/FAQSection";
 import Hero from "@/components/home/Hero";
 import ProductCategories from "@/components/home/ProductCategories";
-
+import GlobalExport from "@/components/home/GlobalExport";
 
 export const metadata: Metadata = {
   title: "Shade Net Manufacturer in Gujarat, India",
@@ -21,6 +21,7 @@ export default function Home() {
     <main>
       <Hero />
       <CompanyIntro />
+      <GlobalExport />
       <ProductCategories />
       <FAQSection />
     </main>

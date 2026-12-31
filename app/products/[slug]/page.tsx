@@ -143,42 +143,41 @@ async function ProductDetailContent({ params }: Props) {
 
 
 
-         {/* Technical Specifications */}
-<section className="bg-[#F5F8F4] px-5 py-20 sm:px-8 lg:py-24">
-    <div className="mx-auto max-w-7xl">
-        <ScrollReveal>
-            <p className="text-sm font-bold uppercase tracking-[2px] text-[#398A42]">
-                Product Information
-            </p>
-        </ScrollReveal>
+            {/* Technical Specifications */}
+            <section className="bg-[#F5F8F4] px-5 py-20 sm:px-8 lg:py-24">
+                <div className="mx-auto max-w-7xl">
+                    <ScrollReveal>
+                        <p className="text-sm font-bold uppercase tracking-[2px] text-[#398A42]">
+                            Product Information
+                        </p>
+                    </ScrollReveal>
 
-        <ScrollReveal delay={100}>
-            <h2 className="mt-3 text-3xl font-bold text-[#263A2A]">
-                {product.name} – Technical Specifications
-            </h2>
-        </ScrollReveal>
+                    <ScrollReveal delay={100}>
+                        <h2 className="mt-3 text-3xl font-bold text-[#263A2A]">
+                            {product.name} – Technical Specifications
+                        </h2>
+                    </ScrollReveal>
 
-        <div className="mt-8 overflow-hidden rounded-2xl border border-[#E1E9DF] bg-white shadow-sm">
-            {product.specifications.map((specification, index) => (
-                <ScrollReveal key={specification.label}>
-                    <div
-                        className={`grid grid-cols-1 gap-2 px-5 py-5 sm:grid-cols-2 sm:items-center sm:gap-4 sm:px-7 ${
-                            index % 2 === 0 ? "bg-white" : "bg-[#F5F8F4]"
-                        } ${index !== product.specifications.length - 1 ? "border-b border-[#E9EEE7]" : ""}`}
-                    >
-                        <span className="text-sm font-semibold text-[#263A2A]">
-                            {specification.label}
-                        </span>
+                    <div className="mt-8 overflow-hidden rounded-2xl border border-[#E1E9DF] bg-white shadow-sm">
+                        {product.specifications.map((specification, index) => (
+                            <ScrollReveal key={specification.label}>
+                                <div
+                                    className={`grid grid-cols-1 gap-2 px-5 py-5 sm:grid-cols-2 sm:items-center sm:gap-4 sm:px-7 ${index % 2 === 0 ? "bg-white" : "bg-[#F5F8F4]"
+                                        } ${index !== product.specifications.length - 1 ? "border-b border-[#E9EEE7]" : ""}`}
+                                >
+                                    <span className="text-sm font-semibold text-[#263A2A]">
+                                        {specification.label}
+                                    </span>
 
-                        <span className="text-sm leading-6 text-gray-600">
-                            {specification.value}
-                        </span>
+                                    <span className="text-sm leading-6 text-gray-600">
+                                        {specification.value}
+                                    </span>
+                                </div>
+                            </ScrollReveal>
+                        ))}
                     </div>
-                </ScrollReveal>
-            ))}
-        </div>
-    </div>
-</section>
+                </div>
+            </section>
 
 
             {/* Green Shade Net GSM and Weight Reference */}
@@ -196,11 +195,10 @@ async function ProductDetailContent({ params }: Props) {
                         </h2>
 
                         <p className="mt-4 max-w-3xl leading-7 text-gray-600">
-                            This is the Green Shade Net reference chart supplied by the client;
-                            the GSM and weights below are not specifications for every product
-                            category. Roll lengths can be 50 metres or longer as required.
-                            The machine supports a maximum manufacturing width of 6 metres.
-                            Weights shown are for standard 50-metre Green Shade Net rolls.
+                            Our Green Shade Nets are available in GSM options ranging from 80 to 240.
+                            The chart below provides the standard roll-weight details for 50-metre
+                            rolls across different widths. Custom roll lengths are also available
+                            as per requirements, with a maximum manufacturing width of 6 metres.
                         </p>
                     </ScrollReveal>
 
